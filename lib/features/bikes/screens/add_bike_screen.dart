@@ -8,6 +8,9 @@ import '../../../database/database_provider.dart';
 import '../../../database/app_database.dart';
 import '../providers/bikes_providers.dart';
 
+import '../data/bike_notification_scheduler.dart';
+import '../../../core/notifications/notification_service.dart';
+
 class AddBikeScreen extends ConsumerStatefulWidget {
   final int? bikeId;
 
@@ -162,6 +165,8 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
           ? null
           : int.parse(_yearController.text.trim());
 
+      late final int savedBikeId;
+
       if (_isEditing) {
         final updatedBike = Bike(
           id: widget.bikeId!,
@@ -175,6 +180,7 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
         );
 
         await repository.update(updatedBike);
+        savedBikeId = widget.bikeId!;
       } else {
         final newBike = BikesCompanion.insert(
           brand: brand,
@@ -186,8 +192,17 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
           insuranceExpiry: Value(_insuranceExpiry),
         );
 
-        await repository.add(newBike);
+        savedBikeId = await repository.add(newBike);
       }
+
+      final scheduler = BikeNotificationScheduler(NotificationService.instance);
+
+      await scheduler.scheduleInsurance(
+        bikeId: savedBikeId,
+        brand: brand,
+        model: model,
+        insuranceExpiry: _insuranceExpiry,
+      );
 
       if (!mounted) return;
 

@@ -7,6 +7,9 @@ import '../../../database/database_provider.dart';
 import '../providers/bikes_providers.dart';
 import '../providers/bike_service_records_providers.dart';
 
+import '../data/bike_notification_scheduler.dart';
+import '../../../core/notifications/notification_service.dart';
+
 class BikeDetailScreen extends ConsumerWidget {
   final int bikeId;
 
@@ -51,7 +54,28 @@ class BikeDetailScreen extends ConsumerWidget {
 
               if (shouldDelete != true) return;
 
+              final scheduler = BikeNotificationScheduler(
+                NotificationService.instance,
+              );
+
+              final serviceRepository = ref.read(
+                bikeServiceRecordsRepositoryProvider,
+              );
+
+              final serviceRecords = await serviceRepository
+                  .watchForBike(bikeId)
+                  .first;
+
+              // Delete the bike and its associated records.
               await ref.read(bikesRepositoryProvider).delete(bikeId);
+
+              // Cancel insurance reminders.
+              await scheduler.cancelInsurance(bikeId);
+
+              // Cancel every associated service reminder.
+              for (final record in serviceRecords) {
+                await scheduler.cancelServiceDueDate(record.id);
+              }
 
               ref.invalidate(bikesStreamProvider);
 

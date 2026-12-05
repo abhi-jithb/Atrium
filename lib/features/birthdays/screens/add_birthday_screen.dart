@@ -6,6 +6,8 @@ import 'package:drift/drift.dart' show Value;
 import '../../../database/database_provider.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../providers/birthdays_providers.dart';
+import '../data/birthday_notification_scheduler.dart';
+import '../../../core/notifications/notification_service.dart';
 
 class AddBirthdayScreen extends ConsumerStatefulWidget {
   const AddBirthdayScreen({super.key, this.birthdayId});
@@ -278,8 +280,11 @@ class _AddBirthdayScreenState extends ConsumerState<AddBirthdayScreen> {
                                 ? null
                                 : _notesController.text.trim();
 
+                            late final int savedBirthdayId;
+
                             if (widget.birthdayId == null) {
-                              await repository.add(
+                              // Create birthday
+                              savedBirthdayId = await repository.add(
                                 name: name,
                                 dateOfBirth: _selectedDate!,
                                 phone: phone,
@@ -289,6 +294,7 @@ class _AddBirthdayScreenState extends ConsumerState<AddBirthdayScreen> {
                                 dayBeforeReminder: _dayBeforeReminder,
                               );
                             } else {
+                              // Update existing birthday
                               final existing = await repository.getById(
                                 widget.birthdayId!,
                               );
@@ -308,7 +314,22 @@ class _AddBirthdayScreenState extends ConsumerState<AddBirthdayScreen> {
                                   dayBeforeReminder: _dayBeforeReminder,
                                 ),
                               );
+
+                              savedBirthdayId = widget.birthdayId!;
                             }
+
+                            // Schedule or update birthday notifications
+                            final scheduler = BirthdayNotificationScheduler(
+                              NotificationService.instance,
+                            );
+
+                            await scheduler.scheduleBirthday(
+                              birthdayId: savedBirthdayId,
+                              name: name,
+                              dateOfBirth: _selectedDate!,
+                              birthdayReminder: _birthdayReminder,
+                              dayBeforeReminder: _dayBeforeReminder,
+                            );
 
                             if (!context.mounted) return;
 

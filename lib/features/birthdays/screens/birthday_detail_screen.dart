@@ -8,6 +8,9 @@ import '../providers/birthdays_providers.dart';
 import '../../../core//utils/birthday_calculator.dart';
 import '../../../core/utils/date_formatter.dart';
 
+import '../data/birthday_notification_scheduler.dart';
+import '../../../core/notifications/notification_service.dart';
+
 class BirthdayDetailScreen extends ConsumerWidget {
   final int birthdayId;
 
@@ -224,6 +227,12 @@ class BirthdayDetailScreen extends ConsumerWidget {
 
     try {
       final repository = ref.read(birthdaysRepositoryProvider);
+
+      final scheduler = BirthdayNotificationScheduler(
+        NotificationService.instance,
+      );
+
+      await scheduler.cancelBirthday(birthdayId);
       await repository.delete(birthdayId);
 
       ref.invalidate(birthdaysStreamProvider);

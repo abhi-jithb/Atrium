@@ -6,6 +6,9 @@ import '../../../core/utils/date_formatter.dart';
 import '../../../database/database_provider.dart';
 import '../providers/bike_service_records_providers.dart';
 
+import '../data/bike_notification_scheduler.dart';
+import '../../../core/notifications/notification_service.dart';
+
 class BikeServiceRecordDetailScreen extends ConsumerWidget {
   final int bikeId;
   final int recordId;
@@ -55,9 +58,17 @@ class BikeServiceRecordDetailScreen extends ConsumerWidget {
 
               if (confirm != true) return;
 
+              final scheduler = BikeNotificationScheduler(
+                NotificationService.instance,
+              );
+
+              // Delete the service record.
               await ref
                   .read(bikeServiceRecordsRepositoryProvider)
                   .delete(recordId);
+
+              // Cancel its scheduled reminder.
+              await scheduler.cancelServiceDueDate(recordId);
 
               ref.invalidate(bikeServiceRecordsStreamProvider(bikeId));
               ref.invalidate(bikeServiceRecordDetailProvider(recordId));

@@ -8,6 +8,8 @@ import '../../../database/database_provider.dart';
 import '../providers/bike_service_records_providers.dart';
 
 import '../../../database/app_database.dart';
+import '../data/bike_notification_scheduler.dart';
+import '../../../core/notifications/notification_service.dart';
 
 class AddServiceRecordScreen extends ConsumerStatefulWidget {
   final int bikeId;
@@ -167,6 +169,7 @@ class _AddServiceRecordScreenState
       final notes = _notesController.text.trim();
       final amountText = _amountController.text.trim();
       final amount = amountText.isEmpty ? null : double.parse(amountText);
+      late final int savedRecordId;
 
       if (_isEditing) {
         final updatedRecord = BikeServiceRecord(
@@ -181,6 +184,7 @@ class _AddServiceRecordScreenState
         );
 
         await repository.update(updatedRecord);
+        savedRecordId = widget.recordId!;
       } else {
         final newRecord = BikeServiceRecordsCompanion.insert(
           bikeId: widget.bikeId,
@@ -192,8 +196,17 @@ class _AddServiceRecordScreenState
           notes: Value(notes.isEmpty ? null : notes),
         );
 
-        await repository.add(newRecord);
+        savedRecordId = await repository.add(newRecord);
       }
+
+      final scheduler = BikeNotificationScheduler(NotificationService.instance);
+
+      await scheduler.scheduleServiceDueDate(
+        recordId: savedRecordId,
+        bikeId: widget.bikeId,
+        bikeName: 'Your bike',
+        nextDueDate: _nextDueDate,
+      );
 
       if (!mounted) return;
 

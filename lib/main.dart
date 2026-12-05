@@ -3,13 +3,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/notifications/notification_service.dart';
 
-void main() {
-  runApp(
-    const ProviderScope(
-      child: PersonalLockerApp(),
-    ),
+import 'core/notifications/notification_navigation.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final launchPayload = await NotificationService.instance.initialize(
+    onNotificationTap: NotificationNavigation.handle,
   );
+
+  runApp(const ProviderScope(child: PersonalLockerApp()));
+
+  // Handle a notification that launched Atrium from a terminated state.
+  if (launchPayload != null) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationNavigation.handle(launchPayload);
+    });
+  }
 }
 
 class PersonalLockerApp extends StatelessWidget {
@@ -18,7 +30,7 @@ class PersonalLockerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Personal Locker',
+      title: 'Atrium',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
       routerConfig: appRouter,
