@@ -108,6 +108,8 @@ class HomeScreen extends StatelessWidget {
                   onTap: () {
                     if (folder['title'] == 'Achievements') {
                       context.push('/achievements');
+                    } else if (folder['title'] == 'Birthdays') {
+                      context.push('/birthdays');
                     }
                   },
                   child: Container(

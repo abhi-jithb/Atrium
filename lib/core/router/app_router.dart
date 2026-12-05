@@ -1,17 +1,21 @@
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/screens/home_screen.dart';
+
 import '../../features/achievements/screens/achievements_screen.dart';
 import '../../features/achievements/screens/add_achievement_screen.dart';
 import '../../features/achievements/screens/achievement_detail_screen.dart';
 
+import '../../features/birthdays/screens/birthdays_screen.dart';
+import '../../features/birthdays/screens/add_birthday_screen.dart';
+import '../../features/birthdays/screens/birthday_detail_screen.dart';
+
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeScreen(),
-    ),
+    GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
+
+    // Achievements
     GoRoute(
       path: '/achievements',
       builder: (context, state) => const AchievementsScreen(),
@@ -24,20 +28,38 @@ final appRouter = GoRouter(
       path: '/achievements/:id',
       builder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
-
-        return AchievementDetailScreen(
-          achievementId: id,
-        );
+        return AchievementDetailScreen(achievementId: id);
       },
     ),
     GoRoute(
       path: '/achievements/edit/:id',
       builder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
-    
-        return AddAchievementScreen(
-          achievementId: id,
-        );
+        return AddAchievementScreen(achievementId: id);
+      },
+    ),
+
+    // Birthdays
+    GoRoute(
+      path: '/birthdays',
+      builder: (context, state) => const BirthdaysScreen(),
+    ),
+    GoRoute(
+      path: '/birthdays/add',
+      builder: (context, state) => const AddBirthdayScreen(),
+    ),
+    GoRoute(
+      path: '/birthdays/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return BirthdayDetailScreen(birthdayId: id);
+      },
+    ),
+    GoRoute(
+      path: '/birthdays/edit/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return AddBirthdayScreen(birthdayId: id);
       },
     ),
   ],
