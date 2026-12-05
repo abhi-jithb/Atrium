@@ -4,21 +4,25 @@ import 'package:path_provider/path_provider.dart';
 
 import 'daos/achievements_dao.dart';
 import 'daos/birthdays_dao.dart';
+import 'daos/bikes_dao.dart';
+import 'daos/bike_service_records_dao.dart';
 
 import 'tables/achievements.dart';
 import 'tables/birthdays.dart';
+import 'tables/bikes.dart';
+import 'tables/bike_service_records.dart';
 
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [Achievements, Birthdays],
-  daos: [AchievementsDao, BirthdaysDao],
+  tables: [Achievements, Birthdays, Bikes, BikeServiceRecords,],
+  daos: [AchievementsDao, BirthdaysDao, BikesDao, BikeServiceRecordsDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration {
@@ -30,9 +34,17 @@ class AppDatabase extends _$AppDatabase {
         if (from < 2) {
           await m.createTable(birthdays);
         }
-  
+
         if (from < 3) {
           await m.addColumn(birthdays, birthdays.category);
+        }
+
+        if (from < 4) {
+          await m.createTable(bikes);
+        }
+
+        if (from < 5) {
+          await m.createTable(bikeServiceRecords);
         }
       },
     );

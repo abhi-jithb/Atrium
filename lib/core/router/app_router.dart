@@ -10,6 +10,11 @@ import '../../features/birthdays/screens/birthdays_screen.dart';
 import '../../features/birthdays/screens/add_birthday_screen.dart';
 import '../../features/birthdays/screens/birthday_detail_screen.dart';
 
+import '../../features/bikes/screens/bikes_screen.dart';
+import '../../features/bikes/screens/add_bike_screen.dart';
+import '../../features/bikes/screens/bike_detail_screen.dart';
+import '../../features/bikes/screens/add_service_record_screen.dart';
+
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
@@ -60,6 +65,34 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
         return AddBirthdayScreen(birthdayId: id);
+      },
+    ),
+    // Bikes
+    GoRoute(path: '/bikes', builder: (context, state) => const BikesScreen()),
+    GoRoute(
+      path: '/bikes/add',
+      builder: (context, state) => const AddBikeScreen(),
+    ),
+    GoRoute(
+      path: '/bikes/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return BikeDetailScreen(bikeId: id);
+      },
+    ),
+    GoRoute(
+      path: '/bikes/edit/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return AddBikeScreen(bikeId: id);
+      },
+    ),
+    GoRoute(
+      path: '/bikes/:id/service/add',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+
+        return AddServiceRecordScreen(bikeId: id);
       },
     ),
   ],

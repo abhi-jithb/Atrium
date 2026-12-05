@@ -864,20 +864,1096 @@ class BirthdaysCompanion extends UpdateCompanion<Birthday> {
   }
 }
 
+class $BikesTable extends Bikes with TableInfo<$BikesTable, Bike> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BikesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _brandMeta = const VerificationMeta('brand');
+  @override
+  late final GeneratedColumn<String> brand = GeneratedColumn<String>(
+    'brand',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _modelMeta = const VerificationMeta('model');
+  @override
+  late final GeneratedColumn<String> model = GeneratedColumn<String>(
+    'model',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _colorMeta = const VerificationMeta('color');
+  @override
+  late final GeneratedColumn<String> color = GeneratedColumn<String>(
+    'color',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _manufacturingYearMeta = const VerificationMeta(
+    'manufacturingYear',
+  );
+  @override
+  late final GeneratedColumn<int> manufacturingYear = GeneratedColumn<int>(
+    'manufacturing_year',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _registrationNumberMeta =
+      const VerificationMeta('registrationNumber');
+  @override
+  late final GeneratedColumn<String> registrationNumber =
+      GeneratedColumn<String>(
+        'registration_number',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _purchaseDateMeta = const VerificationMeta(
+    'purchaseDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> purchaseDate = GeneratedColumn<DateTime>(
+    'purchase_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _insuranceExpiryMeta = const VerificationMeta(
+    'insuranceExpiry',
+  );
+  @override
+  late final GeneratedColumn<DateTime> insuranceExpiry =
+      GeneratedColumn<DateTime>(
+        'insurance_expiry',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    brand,
+    model,
+    color,
+    manufacturingYear,
+    registrationNumber,
+    purchaseDate,
+    insuranceExpiry,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'bikes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Bike> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('brand')) {
+      context.handle(
+        _brandMeta,
+        brand.isAcceptableOrUnknown(data['brand']!, _brandMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_brandMeta);
+    }
+    if (data.containsKey('model')) {
+      context.handle(
+        _modelMeta,
+        model.isAcceptableOrUnknown(data['model']!, _modelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_modelMeta);
+    }
+    if (data.containsKey('color')) {
+      context.handle(
+        _colorMeta,
+        color.isAcceptableOrUnknown(data['color']!, _colorMeta),
+      );
+    }
+    if (data.containsKey('manufacturing_year')) {
+      context.handle(
+        _manufacturingYearMeta,
+        manufacturingYear.isAcceptableOrUnknown(
+          data['manufacturing_year']!,
+          _manufacturingYearMeta,
+        ),
+      );
+    }
+    if (data.containsKey('registration_number')) {
+      context.handle(
+        _registrationNumberMeta,
+        registrationNumber.isAcceptableOrUnknown(
+          data['registration_number']!,
+          _registrationNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('purchase_date')) {
+      context.handle(
+        _purchaseDateMeta,
+        purchaseDate.isAcceptableOrUnknown(
+          data['purchase_date']!,
+          _purchaseDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('insurance_expiry')) {
+      context.handle(
+        _insuranceExpiryMeta,
+        insuranceExpiry.isAcceptableOrUnknown(
+          data['insurance_expiry']!,
+          _insuranceExpiryMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Bike map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Bike(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      brand: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}brand'],
+      )!,
+      model: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}model'],
+      )!,
+      color: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}color'],
+      ),
+      manufacturingYear: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}manufacturing_year'],
+      ),
+      registrationNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}registration_number'],
+      ),
+      purchaseDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}purchase_date'],
+      ),
+      insuranceExpiry: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}insurance_expiry'],
+      ),
+    );
+  }
+
+  @override
+  $BikesTable createAlias(String alias) {
+    return $BikesTable(attachedDatabase, alias);
+  }
+}
+
+class Bike extends DataClass implements Insertable<Bike> {
+  final int id;
+  final String brand;
+  final String model;
+  final String? color;
+  final int? manufacturingYear;
+  final String? registrationNumber;
+  final DateTime? purchaseDate;
+  final DateTime? insuranceExpiry;
+  const Bike({
+    required this.id,
+    required this.brand,
+    required this.model,
+    this.color,
+    this.manufacturingYear,
+    this.registrationNumber,
+    this.purchaseDate,
+    this.insuranceExpiry,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['brand'] = Variable<String>(brand);
+    map['model'] = Variable<String>(model);
+    if (!nullToAbsent || color != null) {
+      map['color'] = Variable<String>(color);
+    }
+    if (!nullToAbsent || manufacturingYear != null) {
+      map['manufacturing_year'] = Variable<int>(manufacturingYear);
+    }
+    if (!nullToAbsent || registrationNumber != null) {
+      map['registration_number'] = Variable<String>(registrationNumber);
+    }
+    if (!nullToAbsent || purchaseDate != null) {
+      map['purchase_date'] = Variable<DateTime>(purchaseDate);
+    }
+    if (!nullToAbsent || insuranceExpiry != null) {
+      map['insurance_expiry'] = Variable<DateTime>(insuranceExpiry);
+    }
+    return map;
+  }
+
+  BikesCompanion toCompanion(bool nullToAbsent) {
+    return BikesCompanion(
+      id: Value(id),
+      brand: Value(brand),
+      model: Value(model),
+      color: color == null && nullToAbsent
+          ? const Value.absent()
+          : Value(color),
+      manufacturingYear: manufacturingYear == null && nullToAbsent
+          ? const Value.absent()
+          : Value(manufacturingYear),
+      registrationNumber: registrationNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(registrationNumber),
+      purchaseDate: purchaseDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(purchaseDate),
+      insuranceExpiry: insuranceExpiry == null && nullToAbsent
+          ? const Value.absent()
+          : Value(insuranceExpiry),
+    );
+  }
+
+  factory Bike.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Bike(
+      id: serializer.fromJson<int>(json['id']),
+      brand: serializer.fromJson<String>(json['brand']),
+      model: serializer.fromJson<String>(json['model']),
+      color: serializer.fromJson<String?>(json['color']),
+      manufacturingYear: serializer.fromJson<int?>(json['manufacturingYear']),
+      registrationNumber: serializer.fromJson<String?>(
+        json['registrationNumber'],
+      ),
+      purchaseDate: serializer.fromJson<DateTime?>(json['purchaseDate']),
+      insuranceExpiry: serializer.fromJson<DateTime?>(json['insuranceExpiry']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'brand': serializer.toJson<String>(brand),
+      'model': serializer.toJson<String>(model),
+      'color': serializer.toJson<String?>(color),
+      'manufacturingYear': serializer.toJson<int?>(manufacturingYear),
+      'registrationNumber': serializer.toJson<String?>(registrationNumber),
+      'purchaseDate': serializer.toJson<DateTime?>(purchaseDate),
+      'insuranceExpiry': serializer.toJson<DateTime?>(insuranceExpiry),
+    };
+  }
+
+  Bike copyWith({
+    int? id,
+    String? brand,
+    String? model,
+    Value<String?> color = const Value.absent(),
+    Value<int?> manufacturingYear = const Value.absent(),
+    Value<String?> registrationNumber = const Value.absent(),
+    Value<DateTime?> purchaseDate = const Value.absent(),
+    Value<DateTime?> insuranceExpiry = const Value.absent(),
+  }) => Bike(
+    id: id ?? this.id,
+    brand: brand ?? this.brand,
+    model: model ?? this.model,
+    color: color.present ? color.value : this.color,
+    manufacturingYear: manufacturingYear.present
+        ? manufacturingYear.value
+        : this.manufacturingYear,
+    registrationNumber: registrationNumber.present
+        ? registrationNumber.value
+        : this.registrationNumber,
+    purchaseDate: purchaseDate.present ? purchaseDate.value : this.purchaseDate,
+    insuranceExpiry: insuranceExpiry.present
+        ? insuranceExpiry.value
+        : this.insuranceExpiry,
+  );
+  Bike copyWithCompanion(BikesCompanion data) {
+    return Bike(
+      id: data.id.present ? data.id.value : this.id,
+      brand: data.brand.present ? data.brand.value : this.brand,
+      model: data.model.present ? data.model.value : this.model,
+      color: data.color.present ? data.color.value : this.color,
+      manufacturingYear: data.manufacturingYear.present
+          ? data.manufacturingYear.value
+          : this.manufacturingYear,
+      registrationNumber: data.registrationNumber.present
+          ? data.registrationNumber.value
+          : this.registrationNumber,
+      purchaseDate: data.purchaseDate.present
+          ? data.purchaseDate.value
+          : this.purchaseDate,
+      insuranceExpiry: data.insuranceExpiry.present
+          ? data.insuranceExpiry.value
+          : this.insuranceExpiry,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Bike(')
+          ..write('id: $id, ')
+          ..write('brand: $brand, ')
+          ..write('model: $model, ')
+          ..write('color: $color, ')
+          ..write('manufacturingYear: $manufacturingYear, ')
+          ..write('registrationNumber: $registrationNumber, ')
+          ..write('purchaseDate: $purchaseDate, ')
+          ..write('insuranceExpiry: $insuranceExpiry')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    brand,
+    model,
+    color,
+    manufacturingYear,
+    registrationNumber,
+    purchaseDate,
+    insuranceExpiry,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Bike &&
+          other.id == this.id &&
+          other.brand == this.brand &&
+          other.model == this.model &&
+          other.color == this.color &&
+          other.manufacturingYear == this.manufacturingYear &&
+          other.registrationNumber == this.registrationNumber &&
+          other.purchaseDate == this.purchaseDate &&
+          other.insuranceExpiry == this.insuranceExpiry);
+}
+
+class BikesCompanion extends UpdateCompanion<Bike> {
+  final Value<int> id;
+  final Value<String> brand;
+  final Value<String> model;
+  final Value<String?> color;
+  final Value<int?> manufacturingYear;
+  final Value<String?> registrationNumber;
+  final Value<DateTime?> purchaseDate;
+  final Value<DateTime?> insuranceExpiry;
+  const BikesCompanion({
+    this.id = const Value.absent(),
+    this.brand = const Value.absent(),
+    this.model = const Value.absent(),
+    this.color = const Value.absent(),
+    this.manufacturingYear = const Value.absent(),
+    this.registrationNumber = const Value.absent(),
+    this.purchaseDate = const Value.absent(),
+    this.insuranceExpiry = const Value.absent(),
+  });
+  BikesCompanion.insert({
+    this.id = const Value.absent(),
+    required String brand,
+    required String model,
+    this.color = const Value.absent(),
+    this.manufacturingYear = const Value.absent(),
+    this.registrationNumber = const Value.absent(),
+    this.purchaseDate = const Value.absent(),
+    this.insuranceExpiry = const Value.absent(),
+  }) : brand = Value(brand),
+       model = Value(model);
+  static Insertable<Bike> custom({
+    Expression<int>? id,
+    Expression<String>? brand,
+    Expression<String>? model,
+    Expression<String>? color,
+    Expression<int>? manufacturingYear,
+    Expression<String>? registrationNumber,
+    Expression<DateTime>? purchaseDate,
+    Expression<DateTime>? insuranceExpiry,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (brand != null) 'brand': brand,
+      if (model != null) 'model': model,
+      if (color != null) 'color': color,
+      if (manufacturingYear != null) 'manufacturing_year': manufacturingYear,
+      if (registrationNumber != null) 'registration_number': registrationNumber,
+      if (purchaseDate != null) 'purchase_date': purchaseDate,
+      if (insuranceExpiry != null) 'insurance_expiry': insuranceExpiry,
+    });
+  }
+
+  BikesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? brand,
+    Value<String>? model,
+    Value<String?>? color,
+    Value<int?>? manufacturingYear,
+    Value<String?>? registrationNumber,
+    Value<DateTime?>? purchaseDate,
+    Value<DateTime?>? insuranceExpiry,
+  }) {
+    return BikesCompanion(
+      id: id ?? this.id,
+      brand: brand ?? this.brand,
+      model: model ?? this.model,
+      color: color ?? this.color,
+      manufacturingYear: manufacturingYear ?? this.manufacturingYear,
+      registrationNumber: registrationNumber ?? this.registrationNumber,
+      purchaseDate: purchaseDate ?? this.purchaseDate,
+      insuranceExpiry: insuranceExpiry ?? this.insuranceExpiry,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (brand.present) {
+      map['brand'] = Variable<String>(brand.value);
+    }
+    if (model.present) {
+      map['model'] = Variable<String>(model.value);
+    }
+    if (color.present) {
+      map['color'] = Variable<String>(color.value);
+    }
+    if (manufacturingYear.present) {
+      map['manufacturing_year'] = Variable<int>(manufacturingYear.value);
+    }
+    if (registrationNumber.present) {
+      map['registration_number'] = Variable<String>(registrationNumber.value);
+    }
+    if (purchaseDate.present) {
+      map['purchase_date'] = Variable<DateTime>(purchaseDate.value);
+    }
+    if (insuranceExpiry.present) {
+      map['insurance_expiry'] = Variable<DateTime>(insuranceExpiry.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BikesCompanion(')
+          ..write('id: $id, ')
+          ..write('brand: $brand, ')
+          ..write('model: $model, ')
+          ..write('color: $color, ')
+          ..write('manufacturingYear: $manufacturingYear, ')
+          ..write('registrationNumber: $registrationNumber, ')
+          ..write('purchaseDate: $purchaseDate, ')
+          ..write('insuranceExpiry: $insuranceExpiry')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BikeServiceRecordsTable extends BikeServiceRecords
+    with TableInfo<$BikeServiceRecordsTable, BikeServiceRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BikeServiceRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _bikeIdMeta = const VerificationMeta('bikeId');
+  @override
+  late final GeneratedColumn<int> bikeId = GeneratedColumn<int>(
+    'bike_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES bikes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _workPerformedMeta = const VerificationMeta(
+    'workPerformed',
+  );
+  @override
+  late final GeneratedColumn<String> workPerformed = GeneratedColumn<String>(
+    'work_performed',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _serviceDateMeta = const VerificationMeta(
+    'serviceDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> serviceDate = GeneratedColumn<DateTime>(
+    'service_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _odometerReadingMeta = const VerificationMeta(
+    'odometerReading',
+  );
+  @override
+  late final GeneratedColumn<int> odometerReading = GeneratedColumn<int>(
+    'odometer_reading',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+    'amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nextDueDateMeta = const VerificationMeta(
+    'nextDueDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> nextDueDate = GeneratedColumn<DateTime>(
+    'next_due_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    bikeId,
+    workPerformed,
+    serviceDate,
+    odometerReading,
+    amount,
+    nextDueDate,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'bike_service_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BikeServiceRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bike_id')) {
+      context.handle(
+        _bikeIdMeta,
+        bikeId.isAcceptableOrUnknown(data['bike_id']!, _bikeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bikeIdMeta);
+    }
+    if (data.containsKey('work_performed')) {
+      context.handle(
+        _workPerformedMeta,
+        workPerformed.isAcceptableOrUnknown(
+          data['work_performed']!,
+          _workPerformedMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workPerformedMeta);
+    }
+    if (data.containsKey('service_date')) {
+      context.handle(
+        _serviceDateMeta,
+        serviceDate.isAcceptableOrUnknown(
+          data['service_date']!,
+          _serviceDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_serviceDateMeta);
+    }
+    if (data.containsKey('odometer_reading')) {
+      context.handle(
+        _odometerReadingMeta,
+        odometerReading.isAcceptableOrUnknown(
+          data['odometer_reading']!,
+          _odometerReadingMeta,
+        ),
+      );
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    }
+    if (data.containsKey('next_due_date')) {
+      context.handle(
+        _nextDueDateMeta,
+        nextDueDate.isAcceptableOrUnknown(
+          data['next_due_date']!,
+          _nextDueDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BikeServiceRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BikeServiceRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      bikeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bike_id'],
+      )!,
+      workPerformed: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}work_performed'],
+      )!,
+      serviceDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}service_date'],
+      )!,
+      odometerReading: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}odometer_reading'],
+      ),
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}amount'],
+      ),
+      nextDueDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}next_due_date'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+    );
+  }
+
+  @override
+  $BikeServiceRecordsTable createAlias(String alias) {
+    return $BikeServiceRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class BikeServiceRecord extends DataClass
+    implements Insertable<BikeServiceRecord> {
+  final int id;
+  final int bikeId;
+  final String workPerformed;
+  final DateTime serviceDate;
+  final int? odometerReading;
+  final double? amount;
+  final DateTime? nextDueDate;
+  final String? notes;
+  const BikeServiceRecord({
+    required this.id,
+    required this.bikeId,
+    required this.workPerformed,
+    required this.serviceDate,
+    this.odometerReading,
+    this.amount,
+    this.nextDueDate,
+    this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['bike_id'] = Variable<int>(bikeId);
+    map['work_performed'] = Variable<String>(workPerformed);
+    map['service_date'] = Variable<DateTime>(serviceDate);
+    if (!nullToAbsent || odometerReading != null) {
+      map['odometer_reading'] = Variable<int>(odometerReading);
+    }
+    if (!nullToAbsent || amount != null) {
+      map['amount'] = Variable<double>(amount);
+    }
+    if (!nullToAbsent || nextDueDate != null) {
+      map['next_due_date'] = Variable<DateTime>(nextDueDate);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  BikeServiceRecordsCompanion toCompanion(bool nullToAbsent) {
+    return BikeServiceRecordsCompanion(
+      id: Value(id),
+      bikeId: Value(bikeId),
+      workPerformed: Value(workPerformed),
+      serviceDate: Value(serviceDate),
+      odometerReading: odometerReading == null && nullToAbsent
+          ? const Value.absent()
+          : Value(odometerReading),
+      amount: amount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amount),
+      nextDueDate: nextDueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextDueDate),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+    );
+  }
+
+  factory BikeServiceRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BikeServiceRecord(
+      id: serializer.fromJson<int>(json['id']),
+      bikeId: serializer.fromJson<int>(json['bikeId']),
+      workPerformed: serializer.fromJson<String>(json['workPerformed']),
+      serviceDate: serializer.fromJson<DateTime>(json['serviceDate']),
+      odometerReading: serializer.fromJson<int?>(json['odometerReading']),
+      amount: serializer.fromJson<double?>(json['amount']),
+      nextDueDate: serializer.fromJson<DateTime?>(json['nextDueDate']),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'bikeId': serializer.toJson<int>(bikeId),
+      'workPerformed': serializer.toJson<String>(workPerformed),
+      'serviceDate': serializer.toJson<DateTime>(serviceDate),
+      'odometerReading': serializer.toJson<int?>(odometerReading),
+      'amount': serializer.toJson<double?>(amount),
+      'nextDueDate': serializer.toJson<DateTime?>(nextDueDate),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  BikeServiceRecord copyWith({
+    int? id,
+    int? bikeId,
+    String? workPerformed,
+    DateTime? serviceDate,
+    Value<int?> odometerReading = const Value.absent(),
+    Value<double?> amount = const Value.absent(),
+    Value<DateTime?> nextDueDate = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+  }) => BikeServiceRecord(
+    id: id ?? this.id,
+    bikeId: bikeId ?? this.bikeId,
+    workPerformed: workPerformed ?? this.workPerformed,
+    serviceDate: serviceDate ?? this.serviceDate,
+    odometerReading: odometerReading.present
+        ? odometerReading.value
+        : this.odometerReading,
+    amount: amount.present ? amount.value : this.amount,
+    nextDueDate: nextDueDate.present ? nextDueDate.value : this.nextDueDate,
+    notes: notes.present ? notes.value : this.notes,
+  );
+  BikeServiceRecord copyWithCompanion(BikeServiceRecordsCompanion data) {
+    return BikeServiceRecord(
+      id: data.id.present ? data.id.value : this.id,
+      bikeId: data.bikeId.present ? data.bikeId.value : this.bikeId,
+      workPerformed: data.workPerformed.present
+          ? data.workPerformed.value
+          : this.workPerformed,
+      serviceDate: data.serviceDate.present
+          ? data.serviceDate.value
+          : this.serviceDate,
+      odometerReading: data.odometerReading.present
+          ? data.odometerReading.value
+          : this.odometerReading,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      nextDueDate: data.nextDueDate.present
+          ? data.nextDueDate.value
+          : this.nextDueDate,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BikeServiceRecord(')
+          ..write('id: $id, ')
+          ..write('bikeId: $bikeId, ')
+          ..write('workPerformed: $workPerformed, ')
+          ..write('serviceDate: $serviceDate, ')
+          ..write('odometerReading: $odometerReading, ')
+          ..write('amount: $amount, ')
+          ..write('nextDueDate: $nextDueDate, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    bikeId,
+    workPerformed,
+    serviceDate,
+    odometerReading,
+    amount,
+    nextDueDate,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BikeServiceRecord &&
+          other.id == this.id &&
+          other.bikeId == this.bikeId &&
+          other.workPerformed == this.workPerformed &&
+          other.serviceDate == this.serviceDate &&
+          other.odometerReading == this.odometerReading &&
+          other.amount == this.amount &&
+          other.nextDueDate == this.nextDueDate &&
+          other.notes == this.notes);
+}
+
+class BikeServiceRecordsCompanion extends UpdateCompanion<BikeServiceRecord> {
+  final Value<int> id;
+  final Value<int> bikeId;
+  final Value<String> workPerformed;
+  final Value<DateTime> serviceDate;
+  final Value<int?> odometerReading;
+  final Value<double?> amount;
+  final Value<DateTime?> nextDueDate;
+  final Value<String?> notes;
+  const BikeServiceRecordsCompanion({
+    this.id = const Value.absent(),
+    this.bikeId = const Value.absent(),
+    this.workPerformed = const Value.absent(),
+    this.serviceDate = const Value.absent(),
+    this.odometerReading = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.nextDueDate = const Value.absent(),
+    this.notes = const Value.absent(),
+  });
+  BikeServiceRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    required int bikeId,
+    required String workPerformed,
+    required DateTime serviceDate,
+    this.odometerReading = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.nextDueDate = const Value.absent(),
+    this.notes = const Value.absent(),
+  }) : bikeId = Value(bikeId),
+       workPerformed = Value(workPerformed),
+       serviceDate = Value(serviceDate);
+  static Insertable<BikeServiceRecord> custom({
+    Expression<int>? id,
+    Expression<int>? bikeId,
+    Expression<String>? workPerformed,
+    Expression<DateTime>? serviceDate,
+    Expression<int>? odometerReading,
+    Expression<double>? amount,
+    Expression<DateTime>? nextDueDate,
+    Expression<String>? notes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (bikeId != null) 'bike_id': bikeId,
+      if (workPerformed != null) 'work_performed': workPerformed,
+      if (serviceDate != null) 'service_date': serviceDate,
+      if (odometerReading != null) 'odometer_reading': odometerReading,
+      if (amount != null) 'amount': amount,
+      if (nextDueDate != null) 'next_due_date': nextDueDate,
+      if (notes != null) 'notes': notes,
+    });
+  }
+
+  BikeServiceRecordsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? bikeId,
+    Value<String>? workPerformed,
+    Value<DateTime>? serviceDate,
+    Value<int?>? odometerReading,
+    Value<double?>? amount,
+    Value<DateTime?>? nextDueDate,
+    Value<String?>? notes,
+  }) {
+    return BikeServiceRecordsCompanion(
+      id: id ?? this.id,
+      bikeId: bikeId ?? this.bikeId,
+      workPerformed: workPerformed ?? this.workPerformed,
+      serviceDate: serviceDate ?? this.serviceDate,
+      odometerReading: odometerReading ?? this.odometerReading,
+      amount: amount ?? this.amount,
+      nextDueDate: nextDueDate ?? this.nextDueDate,
+      notes: notes ?? this.notes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (bikeId.present) {
+      map['bike_id'] = Variable<int>(bikeId.value);
+    }
+    if (workPerformed.present) {
+      map['work_performed'] = Variable<String>(workPerformed.value);
+    }
+    if (serviceDate.present) {
+      map['service_date'] = Variable<DateTime>(serviceDate.value);
+    }
+    if (odometerReading.present) {
+      map['odometer_reading'] = Variable<int>(odometerReading.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (nextDueDate.present) {
+      map['next_due_date'] = Variable<DateTime>(nextDueDate.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BikeServiceRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('bikeId: $bikeId, ')
+          ..write('workPerformed: $workPerformed, ')
+          ..write('serviceDate: $serviceDate, ')
+          ..write('odometerReading: $odometerReading, ')
+          ..write('amount: $amount, ')
+          ..write('nextDueDate: $nextDueDate, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $AchievementsTable achievements = $AchievementsTable(this);
   late final $BirthdaysTable birthdays = $BirthdaysTable(this);
+  late final $BikesTable bikes = $BikesTable(this);
+  late final $BikeServiceRecordsTable bikeServiceRecords =
+      $BikeServiceRecordsTable(this);
   late final AchievementsDao achievementsDao = AchievementsDao(
     this as AppDatabase,
   );
   late final BirthdaysDao birthdaysDao = BirthdaysDao(this as AppDatabase);
+  late final BikesDao bikesDao = BikesDao(this as AppDatabase);
+  late final BikeServiceRecordsDao bikeServiceRecordsDao =
+      BikeServiceRecordsDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [achievements, birthdays];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    achievements,
+    birthdays,
+    bikes,
+    bikeServiceRecords,
+  ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'bikes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('bike_service_records', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
 typedef $$AchievementsTableCreateCompanionBuilder =
@@ -1345,6 +2421,765 @@ typedef $$BirthdaysTableProcessedTableManager =
       Birthday,
       PrefetchHooks Function()
     >;
+typedef $$BikesTableCreateCompanionBuilder =
+    BikesCompanion Function({
+      Value<int> id,
+      required String brand,
+      required String model,
+      Value<String?> color,
+      Value<int?> manufacturingYear,
+      Value<String?> registrationNumber,
+      Value<DateTime?> purchaseDate,
+      Value<DateTime?> insuranceExpiry,
+    });
+typedef $$BikesTableUpdateCompanionBuilder =
+    BikesCompanion Function({
+      Value<int> id,
+      Value<String> brand,
+      Value<String> model,
+      Value<String?> color,
+      Value<int?> manufacturingYear,
+      Value<String?> registrationNumber,
+      Value<DateTime?> purchaseDate,
+      Value<DateTime?> insuranceExpiry,
+    });
+
+final class $$BikesTableReferences
+    extends BaseReferences<_$AppDatabase, $BikesTable, Bike> {
+  $$BikesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$BikeServiceRecordsTable, List<BikeServiceRecord>>
+  _bikeServiceRecordsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.bikeServiceRecords,
+        aliasName: 'bikes__id__bike_service_records__bike_id',
+      );
+
+  $$BikeServiceRecordsTableProcessedTableManager get bikeServiceRecordsRefs {
+    final manager = $$BikeServiceRecordsTableTableManager(
+      $_db,
+      $_db.bikeServiceRecords,
+    ).filter((f) => f.bikeId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _bikeServiceRecordsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$BikesTableFilterComposer extends Composer<_$AppDatabase, $BikesTable> {
+  $$BikesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get model => $composableBuilder(
+    column: $table.model,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get manufacturingYear => $composableBuilder(
+    column: $table.manufacturingYear,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get registrationNumber => $composableBuilder(
+    column: $table.registrationNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get purchaseDate => $composableBuilder(
+    column: $table.purchaseDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get insuranceExpiry => $composableBuilder(
+    column: $table.insuranceExpiry,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> bikeServiceRecordsRefs(
+    Expression<bool> Function($$BikeServiceRecordsTableFilterComposer f) f,
+  ) {
+    final $$BikeServiceRecordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.bikeServiceRecords,
+      getReferencedColumn: (t) => t.bikeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BikeServiceRecordsTableFilterComposer(
+            $db: $db,
+            $table: $db.bikeServiceRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$BikesTableOrderingComposer
+    extends Composer<_$AppDatabase, $BikesTable> {
+  $$BikesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get model => $composableBuilder(
+    column: $table.model,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get manufacturingYear => $composableBuilder(
+    column: $table.manufacturingYear,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get registrationNumber => $composableBuilder(
+    column: $table.registrationNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get purchaseDate => $composableBuilder(
+    column: $table.purchaseDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get insuranceExpiry => $composableBuilder(
+    column: $table.insuranceExpiry,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BikesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BikesTable> {
+  $$BikesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get brand =>
+      $composableBuilder(column: $table.brand, builder: (column) => column);
+
+  GeneratedColumn<String> get model =>
+      $composableBuilder(column: $table.model, builder: (column) => column);
+
+  GeneratedColumn<String> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => column);
+
+  GeneratedColumn<int> get manufacturingYear => $composableBuilder(
+    column: $table.manufacturingYear,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get registrationNumber => $composableBuilder(
+    column: $table.registrationNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get purchaseDate => $composableBuilder(
+    column: $table.purchaseDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get insuranceExpiry => $composableBuilder(
+    column: $table.insuranceExpiry,
+    builder: (column) => column,
+  );
+
+  Expression<T> bikeServiceRecordsRefs<T extends Object>(
+    Expression<T> Function($$BikeServiceRecordsTableAnnotationComposer a) f,
+  ) {
+    final $$BikeServiceRecordsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.bikeServiceRecords,
+          getReferencedColumn: (t) => t.bikeId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$BikeServiceRecordsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.bikeServiceRecords,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$BikesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BikesTable,
+          Bike,
+          $$BikesTableFilterComposer,
+          $$BikesTableOrderingComposer,
+          $$BikesTableAnnotationComposer,
+          $$BikesTableCreateCompanionBuilder,
+          $$BikesTableUpdateCompanionBuilder,
+          (Bike, $$BikesTableReferences),
+          Bike,
+          PrefetchHooks Function({bool bikeServiceRecordsRefs})
+        > {
+  $$BikesTableTableManager(_$AppDatabase db, $BikesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BikesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BikesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BikesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> brand = const Value.absent(),
+                Value<String> model = const Value.absent(),
+                Value<String?> color = const Value.absent(),
+                Value<int?> manufacturingYear = const Value.absent(),
+                Value<String?> registrationNumber = const Value.absent(),
+                Value<DateTime?> purchaseDate = const Value.absent(),
+                Value<DateTime?> insuranceExpiry = const Value.absent(),
+              }) => BikesCompanion(
+                id: id,
+                brand: brand,
+                model: model,
+                color: color,
+                manufacturingYear: manufacturingYear,
+                registrationNumber: registrationNumber,
+                purchaseDate: purchaseDate,
+                insuranceExpiry: insuranceExpiry,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String brand,
+                required String model,
+                Value<String?> color = const Value.absent(),
+                Value<int?> manufacturingYear = const Value.absent(),
+                Value<String?> registrationNumber = const Value.absent(),
+                Value<DateTime?> purchaseDate = const Value.absent(),
+                Value<DateTime?> insuranceExpiry = const Value.absent(),
+              }) => BikesCompanion.insert(
+                id: id,
+                brand: brand,
+                model: model,
+                color: color,
+                manufacturingYear: manufacturingYear,
+                registrationNumber: registrationNumber,
+                purchaseDate: purchaseDate,
+                insuranceExpiry: insuranceExpiry,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BikesTable, Bike>(table),
+                  $$BikesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({bikeServiceRecordsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (bikeServiceRecordsRefs) db.bikeServiceRecords,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (bikeServiceRecordsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      Bike,
+                      $BikesTable,
+                      BikeServiceRecord,
+                      $BikeServiceRecordsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$BikesTableReferences
+                          ._bikeServiceRecordsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$BikesTableReferences(
+                        db,
+                        table,
+                        p0,
+                      ).bikeServiceRecordsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'bike_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$BikesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BikesTable,
+      Bike,
+      $$BikesTableFilterComposer,
+      $$BikesTableOrderingComposer,
+      $$BikesTableAnnotationComposer,
+      $$BikesTableCreateCompanionBuilder,
+      $$BikesTableUpdateCompanionBuilder,
+      (Bike, $$BikesTableReferences),
+      Bike,
+      PrefetchHooks Function({bool bikeServiceRecordsRefs})
+    >;
+typedef $$BikeServiceRecordsTableCreateCompanionBuilder =
+    BikeServiceRecordsCompanion Function({
+      Value<int> id,
+      required int bikeId,
+      required String workPerformed,
+      required DateTime serviceDate,
+      Value<int?> odometerReading,
+      Value<double?> amount,
+      Value<DateTime?> nextDueDate,
+      Value<String?> notes,
+    });
+typedef $$BikeServiceRecordsTableUpdateCompanionBuilder =
+    BikeServiceRecordsCompanion Function({
+      Value<int> id,
+      Value<int> bikeId,
+      Value<String> workPerformed,
+      Value<DateTime> serviceDate,
+      Value<int?> odometerReading,
+      Value<double?> amount,
+      Value<DateTime?> nextDueDate,
+      Value<String?> notes,
+    });
+
+final class $$BikeServiceRecordsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $BikeServiceRecordsTable,
+          BikeServiceRecord
+        > {
+  $$BikeServiceRecordsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BikesTable _bikeIdTable(_$AppDatabase db) =>
+      db.bikes.createAlias('bike_service_records__bike_id__bikes__id');
+
+  $$BikesTableProcessedTableManager get bikeId {
+    final $_column = $_itemColumn<int>('bike_id')!;
+
+    final manager = $$BikesTableTableManager(
+      $_db,
+      $_db.bikes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_bikeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$BikeServiceRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $BikeServiceRecordsTable> {
+  $$BikeServiceRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workPerformed => $composableBuilder(
+    column: $table.workPerformed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get serviceDate => $composableBuilder(
+    column: $table.serviceDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get odometerReading => $composableBuilder(
+    column: $table.odometerReading,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get nextDueDate => $composableBuilder(
+    column: $table.nextDueDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BikesTableFilterComposer get bikeId {
+    final $$BikesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.bikeId,
+      referencedTable: $db.bikes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BikesTableFilterComposer(
+            $db: $db,
+            $table: $db.bikes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BikeServiceRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BikeServiceRecordsTable> {
+  $$BikeServiceRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workPerformed => $composableBuilder(
+    column: $table.workPerformed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get serviceDate => $composableBuilder(
+    column: $table.serviceDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get odometerReading => $composableBuilder(
+    column: $table.odometerReading,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get nextDueDate => $composableBuilder(
+    column: $table.nextDueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BikesTableOrderingComposer get bikeId {
+    final $$BikesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.bikeId,
+      referencedTable: $db.bikes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BikesTableOrderingComposer(
+            $db: $db,
+            $table: $db.bikes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BikeServiceRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BikeServiceRecordsTable> {
+  $$BikeServiceRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get workPerformed => $composableBuilder(
+    column: $table.workPerformed,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get serviceDate => $composableBuilder(
+    column: $table.serviceDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get odometerReading => $composableBuilder(
+    column: $table.odometerReading,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get nextDueDate => $composableBuilder(
+    column: $table.nextDueDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  $$BikesTableAnnotationComposer get bikeId {
+    final $$BikesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.bikeId,
+      referencedTable: $db.bikes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BikesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.bikes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BikeServiceRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BikeServiceRecordsTable,
+          BikeServiceRecord,
+          $$BikeServiceRecordsTableFilterComposer,
+          $$BikeServiceRecordsTableOrderingComposer,
+          $$BikeServiceRecordsTableAnnotationComposer,
+          $$BikeServiceRecordsTableCreateCompanionBuilder,
+          $$BikeServiceRecordsTableUpdateCompanionBuilder,
+          (BikeServiceRecord, $$BikeServiceRecordsTableReferences),
+          BikeServiceRecord,
+          PrefetchHooks Function({bool bikeId})
+        > {
+  $$BikeServiceRecordsTableTableManager(
+    _$AppDatabase db,
+    $BikeServiceRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BikeServiceRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BikeServiceRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BikeServiceRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> bikeId = const Value.absent(),
+                Value<String> workPerformed = const Value.absent(),
+                Value<DateTime> serviceDate = const Value.absent(),
+                Value<int?> odometerReading = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<DateTime?> nextDueDate = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+              }) => BikeServiceRecordsCompanion(
+                id: id,
+                bikeId: bikeId,
+                workPerformed: workPerformed,
+                serviceDate: serviceDate,
+                odometerReading: odometerReading,
+                amount: amount,
+                nextDueDate: nextDueDate,
+                notes: notes,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int bikeId,
+                required String workPerformed,
+                required DateTime serviceDate,
+                Value<int?> odometerReading = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<DateTime?> nextDueDate = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+              }) => BikeServiceRecordsCompanion.insert(
+                id: id,
+                bikeId: bikeId,
+                workPerformed: workPerformed,
+                serviceDate: serviceDate,
+                odometerReading: odometerReading,
+                amount: amount,
+                nextDueDate: nextDueDate,
+                notes: notes,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BikeServiceRecordsTable, BikeServiceRecord>(
+                    table,
+                  ),
+                  $$BikeServiceRecordsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({bikeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (bikeId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.bikeId,
+                                referencedTable:
+                                    $$BikeServiceRecordsTableReferences
+                                        ._bikeIdTable(db),
+                                referencedColumn:
+                                    $$BikeServiceRecordsTableReferences
+                                        ._bikeIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$BikeServiceRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BikeServiceRecordsTable,
+      BikeServiceRecord,
+      $$BikeServiceRecordsTableFilterComposer,
+      $$BikeServiceRecordsTableOrderingComposer,
+      $$BikeServiceRecordsTableAnnotationComposer,
+      $$BikeServiceRecordsTableCreateCompanionBuilder,
+      $$BikeServiceRecordsTableUpdateCompanionBuilder,
+      (BikeServiceRecord, $$BikeServiceRecordsTableReferences),
+      BikeServiceRecord,
+      PrefetchHooks Function({bool bikeId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1353,4 +3188,8 @@ class $AppDatabaseManager {
       $$AchievementsTableTableManager(_db, _db.achievements);
   $$BirthdaysTableTableManager get birthdays =>
       $$BirthdaysTableTableManager(_db, _db.birthdays);
+  $$BikesTableTableManager get bikes =>
+      $$BikesTableTableManager(_db, _db.bikes);
+  $$BikeServiceRecordsTableTableManager get bikeServiceRecords =>
+      $$BikeServiceRecordsTableTableManager(_db, _db.bikeServiceRecords);
 }

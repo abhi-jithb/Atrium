@@ -35,7 +35,7 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Your personal space.',
+              'Atrium.',
               style: TextStyle(
                 color: Colors.grey,
                 fontSize: 14,
@@ -110,6 +110,8 @@ class HomeScreen extends StatelessWidget {
                       context.push('/achievements');
                     } else if (folder['title'] == 'Birthdays') {
                       context.push('/birthdays');
+                    } else if (folder['title'] == 'Bike') {
+                      context.push('/bikes');
                     }
                   },
                   child: Container(
