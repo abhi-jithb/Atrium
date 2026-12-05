@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../providers/achievements_providers.dart';
+import '../../../core/utils/date_formatter.dart';
+import '../../../core/utils/text_preview_formatter.dart';
 
 class AchievementsScreen extends ConsumerStatefulWidget {
   const AchievementsScreen({super.key});
@@ -100,9 +102,7 @@ class _AchievementsScreenState
                           achievement.description!.trim().isNotEmpty) ...[
                         const SizedBox(height: 6),
                         Text(
-                          achievement.description!
-                              .replaceAll(RegExp(r'\s+'), ' ')
-                              .trim(),
+                          TextPreviewFormatter.normalize(achievement.description!),
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -113,9 +113,7 @@ class _AchievementsScreenState
                       ],
                       const SizedBox(height: 8),
                       Text(
-                        '${achievement.date.toLocal().day}/'
-                        '${achievement.date.toLocal().month}/'
-                        '${achievement.date.toLocal().year}',
+                        AppDateFormatter.formatDate(achievement.date),
                         style: const TextStyle(
                           color: Colors.grey,
                           fontSize: 12,
