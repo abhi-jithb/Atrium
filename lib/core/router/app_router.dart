@@ -14,6 +14,7 @@ import '../../features/bikes/screens/bikes_screen.dart';
 import '../../features/bikes/screens/add_bike_screen.dart';
 import '../../features/bikes/screens/bike_detail_screen.dart';
 import '../../features/bikes/screens/add_service_record_screen.dart';
+import '../../features/bikes/screens/bike_service_record_detail_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -93,6 +94,27 @@ final appRouter = GoRouter(
         final id = int.parse(state.pathParameters['id']!);
 
         return AddServiceRecordScreen(bikeId: id);
+      },
+    ),
+    GoRoute(
+      path: '/bikes/:id/service/:recordId',
+      builder: (context, state) {
+        final bikeId = int.parse(state.pathParameters['id']!);
+        final recordId = int.parse(state.pathParameters['recordId']!);
+
+        return BikeServiceRecordDetailScreen(
+          bikeId: bikeId,
+          recordId: recordId,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/bikes/:id/service/:recordId/edit',
+      builder: (context, state) {
+        final bikeId = int.parse(state.pathParameters['id']!);
+        final recordId = int.parse(state.pathParameters['recordId']!);
+
+        return AddServiceRecordScreen(bikeId: bikeId, recordId: recordId);
       },
     ),
   ],

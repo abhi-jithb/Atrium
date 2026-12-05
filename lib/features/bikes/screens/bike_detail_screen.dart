@@ -232,6 +232,9 @@ class _ServiceHistorySection extends ConsumerWidget {
                 return Card(
                   margin: const EdgeInsets.only(bottom: 10),
                   child: ListTile(
+                    onTap: () {
+                      context.push('/bikes/$bikeId/service/${record.id}');
+                    },
                     leading: const Icon(Icons.build_outlined),
                     title: Text(record.workPerformed),
                     subtitle: Text(

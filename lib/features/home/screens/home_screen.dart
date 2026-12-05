@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Personal Locker',
+          'Atrium',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         actions: [
@@ -35,7 +35,7 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Atrium.',
+              'Personal Locker.',
               style: TextStyle(
                 color: Colors.grey,
                 fontSize: 14,
