@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="atrium/assets/images/logo/logo.png" alt="Atrium Logo" width="140" />
+<img src="./assets/images/logo/logo.png" alt="Atrium Logo" width="240" height="240" />
 
 # Atrium
 
