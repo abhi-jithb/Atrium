@@ -10,46 +10,36 @@ class AchievementsScreen extends ConsumerStatefulWidget {
   const AchievementsScreen({super.key});
 
   @override
-  ConsumerState<AchievementsScreen> createState() =>
-      _AchievementsScreenState();
+  ConsumerState<AchievementsScreen> createState() => _AchievementsScreenState();
 }
 
-class _AchievementsScreenState
-    extends ConsumerState<AchievementsScreen> {
-      bool _descending = true;
+class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
+  bool _descending = true;
 
   @override
   Widget build(BuildContext context) {
-    final achievements = ref.watch(
-      achievementsStreamProvider(_descending),
-    );
+    final achievements = ref.watch(achievementsStreamProvider(_descending));
 
     return Scaffold(
       appBar: AppBar(
-      title: const Text('Achievements'),
-      actions: [
-        PopupMenuButton<bool>(
-          icon: const Icon(Icons.sort),
-          tooltip: 'Sort by date',
-          initialValue: _descending,
-          onSelected: (value) {
-            setState(() {
-              _descending = value;
-            });
-          },
-          itemBuilder: (context) => const [
-            PopupMenuItem(
-              value: true,
-              child: Text('Newest first'),
-            ),
-            PopupMenuItem(
-              value: false,
-              child: Text('Oldest first'),
-            ),
-          ],
-        ),
-      ],
-    ),
+        title: const Text('Achievements'),
+        actions: [
+          PopupMenuButton<bool>(
+            icon: const Icon(Icons.sort),
+            tooltip: 'Sort by date',
+            initialValue: _descending,
+            onSelected: (value) {
+              setState(() {
+                _descending = value;
+              });
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(value: true, child: Text('Newest first')),
+              PopupMenuItem(value: false, child: Text('Oldest first')),
+            ],
+          ),
+        ],
+      ),
       body: achievements.when(
         data: (items) {
           if (items.isEmpty) {
@@ -61,7 +51,6 @@ class _AchievementsScreenState
                     Icons.emoji_events_outlined,
                     size: 48,
                     color: Color(0x669E9E9E),
-                    
                   ),
                   SizedBox(height: 12),
                   Text(
@@ -102,13 +91,12 @@ class _AchievementsScreenState
                           achievement.description!.trim().isNotEmpty) ...[
                         const SizedBox(height: 6),
                         Text(
-                          TextPreviewFormatter.normalize(achievement.description!),
+                          TextPreviewFormatter.normalize(
+                            achievement.description!,
+                          ),
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            height: 1.4,
-                          ),
+                          style: const TextStyle(fontSize: 14, height: 1.4),
                         ),
                       ],
                       const SizedBox(height: 8),
@@ -126,25 +114,19 @@ class _AchievementsScreenState
             },
           );
         },
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        error: (error, stack) => Center(
-          child: Text('Something went wrong: $error'),
-        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stack) =>
+            Center(child: Text('Something went wrong: $error')),
       ),
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(
-        right: 20,
-        bottom: 20,
-        ),
+        padding: const EdgeInsets.only(right: 20, bottom: 20),
         child: FloatingActionButton(
-        onPressed: () {
-          context.push('/achievements/add');
-        },
-        child: const Icon(Icons.add),
+          onPressed: () {
+            context.push('/achievements/add');
+          },
+          child: const Icon(Icons.add),
+        ),
       ),
-    ),
     );
   }
 }

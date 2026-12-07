@@ -31,6 +31,7 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
 
   DateTime? _purchaseDate;
   DateTime? _insuranceExpiry;
+  DateTime? _pucExpiry;
 
   bool _isLoading = false;
   bool _isSaving = false;
@@ -71,6 +72,7 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
       setState(() {
         _purchaseDate = bike.purchaseDate;
         _insuranceExpiry = bike.insuranceExpiry;
+        _pucExpiry = bike.pucExpiry;
         _isLoading = false;
       });
     } catch (error) {
@@ -93,14 +95,19 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
     super.dispose();
   }
 
-  Future<void> _pickDate({required bool isPurchaseDate}) async {
+  Future<void> _pickDate({required String dateType}) async {
     final now = DateTime.now();
+
+    final currentDate = switch (dateType) {
+      'purchase' => _purchaseDate,
+      'insurance' => _insuranceExpiry,
+      'puc' => _pucExpiry,
+      _ => null,
+    };
 
     final picked = await showDatePicker(
       context: context,
-      initialDate: isPurchaseDate
-          ? (_purchaseDate ?? now)
-          : (_insuranceExpiry ?? now),
+      initialDate: currentDate ?? now,
       firstDate: DateTime(1900),
       lastDate: DateTime(2100),
     );
@@ -108,10 +115,16 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
     if (picked == null) return;
 
     setState(() {
-      if (isPurchaseDate) {
-        _purchaseDate = picked;
-      } else {
-        _insuranceExpiry = picked;
+      switch (dateType) {
+        case 'purchase':
+          _purchaseDate = picked;
+          break;
+        case 'insurance':
+          _insuranceExpiry = picked;
+          break;
+        case 'puc':
+          _pucExpiry = picked;
+          break;
       }
     });
   }
@@ -177,6 +190,7 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
           registrationNumber: registration.isEmpty ? null : registration,
           purchaseDate: _purchaseDate,
           insuranceExpiry: _insuranceExpiry,
+          pucExpiry: _pucExpiry,
         );
 
         await repository.update(updatedBike);
@@ -190,18 +204,59 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
           registrationNumber: Value(registration.isEmpty ? null : registration),
           purchaseDate: Value(_purchaseDate),
           insuranceExpiry: Value(_insuranceExpiry),
+          pucExpiry: Value(_pucExpiry),
         );
 
         savedBikeId = await repository.add(newBike);
       }
 
-      final scheduler = BikeNotificationScheduler(NotificationService.instance);
+      final notificationService = NotificationService.instance;
+
+      // Request permission to display notifications.
+      final notificationsEnabled = await notificationService
+          .areNotificationsEnabled();
+
+      if (!notificationsEnabled) {
+        await notificationService.requestNotificationPermission();
+      }
+
+      // Request exact alarm access if needed.
+      final exactAccess = await notificationService.canScheduleExactAlarms();
+
+      if (!exactAccess) {
+        await notificationService.requestExactAlarmPermission();
+      }
+
+      final notificationsGranted = await notificationService
+          .areNotificationsEnabled();
+
+      final exactAccessGranted = await notificationService
+          .canScheduleExactAlarms();
+
+      debugPrint('Atrium notifications enabled: $notificationsGranted');
+      debugPrint('Atrium exact alarm access: $exactAccessGranted');
+
+      final scheduler = BikeNotificationScheduler(notificationService);
 
       await scheduler.scheduleInsurance(
         bikeId: savedBikeId,
         brand: brand,
         model: model,
         insuranceExpiry: _insuranceExpiry,
+      );
+
+      await scheduler.schedulePuc(
+        bikeId: savedBikeId,
+        brand: brand,
+        model: model,
+        pucExpiry: _pucExpiry,
+      );
+
+      await scheduler.schedulePurchaseAnniversary(
+        bikeId: savedBikeId,
+        brand: brand,
+        model: model,
+        purchaseDate: _purchaseDate,
       );
 
       if (!mounted) return;
@@ -344,7 +399,7 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
                       title: const Text('Purchase date'),
                       subtitle: Text(_formatDate(_purchaseDate)),
                       trailing: const Icon(Icons.calendar_month),
-                      onTap: () => _pickDate(isPurchaseDate: true),
+                      onTap: () => _pickDate(dateType: 'purchase'),
                     ),
 
                     ListTile(
@@ -352,7 +407,15 @@ class _AddBikeScreenState extends ConsumerState<AddBikeScreen> {
                       title: const Text('Insurance expiry'),
                       subtitle: Text(_formatDate(_insuranceExpiry)),
                       trailing: const Icon(Icons.event),
-                      onTap: () => _pickDate(isPurchaseDate: false),
+                      onTap: () => _pickDate(dateType: 'insurance'),
+                    ),
+
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('PUC certificate expiry'),
+                      subtitle: Text(_formatDate(_pucExpiry)),
+                      trailing: const Icon(Icons.event),
+                      onTap: () => _pickDate(dateType: 'puc'),
                     ),
 
                     const SizedBox(height: 28),

@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/utils/date_formatter.dart';
-import '../../../database/database_provider.dart';
+import '../../../core/notifications/notification_service.dart';
 import '../providers/bikes_providers.dart';
 import '../providers/bike_service_records_providers.dart';
-
+import '../providers/bike_expenses_providers.dart';
 import '../data/bike_notification_scheduler.dart';
-import '../../../core/notifications/notification_service.dart';
+import '../../../database/database_provider.dart';
 
 class BikeDetailScreen extends ConsumerWidget {
   final int bikeId;
@@ -52,7 +52,7 @@ class BikeDetailScreen extends ConsumerWidget {
                 ),
               );
 
-              if (shouldDelete != true) return;
+              if (shouldDelete != true || !context.mounted) return;
 
               final scheduler = BikeNotificationScheduler(
                 NotificationService.instance,
@@ -66,13 +66,12 @@ class BikeDetailScreen extends ConsumerWidget {
                   .watchForBike(bikeId)
                   .first;
 
-              // Delete the bike and its associated records.
               await ref.read(bikesRepositoryProvider).delete(bikeId);
 
-              // Cancel insurance reminders.
               await scheduler.cancelInsurance(bikeId);
+              await scheduler.cancelPuc(bikeId);
+              await scheduler.cancelPurchaseAnniversary(bikeId);
 
-              // Cancel every associated service reminder.
               for (final record in serviceRecords) {
                 await scheduler.cancelServiceDueDate(record.id);
               }
@@ -95,6 +94,8 @@ class BikeDetailScreen extends ConsumerWidget {
             return const Center(child: Text('Bike not found'));
           }
 
+          final bikeName = '${bike.brand} ${bike.model}';
+
           return SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -104,7 +105,7 @@ class BikeDetailScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
 
                 Text(
-                  '${bike.brand} ${bike.model}',
+                  bikeName,
                   style: const TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.bold,
@@ -162,9 +163,23 @@ class BikeDetailScreen extends ConsumerWidget {
                       ? null
                       : AppDateFormatter.formatDate(bike.insuranceExpiry!),
                 ),
+                _InfoTile(
+                  icon: Icons.verified_user_outlined,
+                  label: 'PUC certificate expiry',
+                  value: bike.pucExpiry == null
+                      ? null
+                      : AppDateFormatter.formatDate(bike.pucExpiry!),
+                ),
+
                 const SizedBox(height: 28),
 
+                // Service history
                 _ServiceHistorySection(bikeId: bikeId),
+
+                const SizedBox(height: 28),
+
+                // Bike expenses
+                _ExpenseSummarySection(bikeId: bikeId, bikeName: bikeName),
               ],
             ),
           );
@@ -276,6 +291,72 @@ class _ServiceHistorySection extends ConsumerWidget {
               }).toList(),
             );
           },
+        ),
+      ],
+    );
+  }
+}
+
+class _ExpenseSummarySection extends ConsumerWidget {
+  final int bikeId;
+  final String bikeName;
+
+  const _ExpenseSummarySection({required this.bikeId, required this.bikeName});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final totalAsync = ref.watch(bikeExpenseTotalProvider(bikeId));
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'Expenses',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            TextButton.icon(
+              onPressed: () {
+                context.push(
+                  '/bikes/$bikeId/expenses'
+                  '?name=${Uri.encodeComponent(bikeName)}',
+                );
+              },
+              icon: const Icon(Icons.receipt_long_outlined),
+              label: const Text('View all'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.account_balance_wallet_outlined),
+            title: const Text('Total bike expenses'),
+            subtitle: const Text('All recorded expenses'),
+            trailing: totalAsync.when(
+              data: (total) => Text(
+                '₹${total.toStringAsFixed(2)}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+              loading: () => const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              error: (_, _) => const Text('Unavailable'),
+            ),
+            onTap: () {
+              context.push(
+                '/bikes/$bikeId/expenses'
+                '?name=${Uri.encodeComponent(bikeName)}',
+              );
+            },
+          ),
         ),
       ],
     );

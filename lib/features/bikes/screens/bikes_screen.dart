@@ -72,7 +72,6 @@ class BikesScreen extends ConsumerWidget {
                             ].join(' · '),
                     ),
                   ),
-                  trailing: const Icon(Icons.chevron_right),
                   onTap: () {
                     context.push('/bikes/${bike.id}');
                   },

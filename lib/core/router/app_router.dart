@@ -1,5 +1,7 @@
 import 'package:go_router/go_router.dart';
 
+import '../../database/app_database.dart';
+
 import '../../features/home/screens/home_screen.dart';
 
 import '../../features/achievements/screens/achievements_screen.dart';
@@ -15,10 +17,13 @@ import '../../features/bikes/screens/add_bike_screen.dart';
 import '../../features/bikes/screens/bike_detail_screen.dart';
 import '../../features/bikes/screens/add_service_record_screen.dart';
 import '../../features/bikes/screens/bike_service_record_detail_screen.dart';
+import '../../features/bikes/screens/bike_expenses_screen.dart';
+import '../../features/bikes/screens/add_bike_expense_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
+    // Home
     GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
 
     // Achievements
@@ -68,6 +73,7 @@ final appRouter = GoRouter(
         return AddBirthdayScreen(birthdayId: id);
       },
     ),
+
     // Bikes
     GoRoute(path: '/bikes', builder: (context, state) => const BikesScreen()),
     GoRoute(
@@ -88,11 +94,12 @@ final appRouter = GoRouter(
         return AddBikeScreen(bikeId: id);
       },
     ),
+
+    // Bike service history
     GoRoute(
       path: '/bikes/:id/service/add',
       builder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
-
         return AddServiceRecordScreen(bikeId: id);
       },
     ),
@@ -115,6 +122,39 @@ final appRouter = GoRouter(
         final recordId = int.parse(state.pathParameters['recordId']!);
 
         return AddServiceRecordScreen(bikeId: bikeId, recordId: recordId);
+      },
+    ),
+
+    // Bike expenses
+    GoRoute(
+      path: '/bikes/:id/expenses',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        final bikeName = state.uri.queryParameters['name'] ?? 'Bike';
+
+        return BikeExpensesScreen(bikeId: id, bikeName: bikeName);
+      },
+    ),
+    GoRoute(
+      path: '/bikes/:id/expenses/add',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return AddBikeExpenseScreen(bikeId: id);
+      },
+    ),
+    GoRoute(
+      path: '/bikes/:id/expenses/:expenseId/edit',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        final expense = state.extra;
+
+        if (expense is! BikeExpense) {
+          throw StateError(
+            'An expense record is required to open the edit screen.',
+          );
+        }
+
+        return AddBikeExpenseScreen(bikeId: id, expense: expense);
       },
     ),
   ],

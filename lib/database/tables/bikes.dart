@@ -1,4 +1,3 @@
-
 import 'package:drift/drift.dart';
 
 class Bikes extends Table {
@@ -17,4 +16,6 @@ class Bikes extends Table {
   DateTimeColumn get purchaseDate => dateTime().nullable()();
 
   DateTimeColumn get insuranceExpiry => dateTime().nullable()();
+
+  DateTimeColumn get pucExpiry => dateTime().nullable()();
 }

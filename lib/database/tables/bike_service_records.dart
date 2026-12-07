@@ -1,4 +1,3 @@
-
 import 'package:drift/drift.dart';
 
 import 'bikes.dart';
@@ -6,11 +5,8 @@ import 'bikes.dart';
 class BikeServiceRecords extends Table {
   IntColumn get id => integer().autoIncrement()();
 
-  IntColumn get bikeId => integer().references(
-        Bikes,
-        #id,
-        onDelete: KeyAction.cascade,
-      )();
+  IntColumn get bikeId =>
+      integer().references(Bikes, #id, onDelete: KeyAction.cascade)();
 
   TextColumn get workPerformed => text()();
 

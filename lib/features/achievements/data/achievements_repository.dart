@@ -20,9 +20,7 @@ class AchievementsRepository {
     );
   }
 
-  Stream<List<Achievement>> watchAll({
-    bool descending = true,
-  }) {
+  Stream<List<Achievement>> watchAll({bool descending = true}) {
     return dao.watchAllAchievements(descending: descending);
   }
 

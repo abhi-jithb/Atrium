@@ -28,26 +28,21 @@ class AchievementsDao extends DatabaseAccessor<AppDatabase>
   }
 
   // Get all achievements
-  Stream<List<Achievement>> watchAllAchievements({
-    bool descending = true,
-  }) {
-    return (select(achievements)
-          ..orderBy([
-            (table) => OrderingTerm(
-                  expression: table.date,
-                  mode: descending
-                      ? OrderingMode.desc
-                      : OrderingMode.asc,
-                ),
-          ]))
+  Stream<List<Achievement>> watchAllAchievements({bool descending = true}) {
+    return (select(achievements)..orderBy([
+          (table) => OrderingTerm(
+            expression: table.date,
+            mode: descending ? OrderingMode.desc : OrderingMode.asc,
+          ),
+        ]))
         .watch();
   }
 
   // Get one achievement
   Future<Achievement?> getAchievement(int id) {
-    return (select(achievements)
-          ..where((table) => table.id.equals(id)))
-        .getSingleOrNull();
+    return (select(
+      achievements,
+    )..where((table) => table.id.equals(id))).getSingleOrNull();
   }
 
   // Update achievement
@@ -57,8 +52,6 @@ class AchievementsDao extends DatabaseAccessor<AppDatabase>
 
   // Delete achievement
   Future<int> deleteAchievement(int id) {
-    return (delete(achievements)
-          ..where((table) => table.id.equals(id)))
-        .go();
+    return (delete(achievements)..where((table) => table.id.equals(id))).go();
   }
 }

@@ -83,6 +83,28 @@ class NotificationService {
     return result ?? false;
   }
 
+  Future<bool> canScheduleExactAlarms() async {
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+
+    final result = await android?.canScheduleExactNotifications();
+
+    return result ?? false;
+  }
+
+  Future<bool> requestExactAlarmPermission() async {
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+
+    final result = await android?.requestExactAlarmsPermission();
+
+    return result ?? false;
+  }
+
   Future<void> showNow({
     required int id,
     required String title,
@@ -140,7 +162,9 @@ class NotificationService {
       body: body,
       scheduledDate: tz.TZDateTime.from(scheduledAt, tz.local),
       notificationDetails: details,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: await canScheduleExactAlarms()
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle,
       payload: payload,
       matchDateTimeComponents: matchDateTimeComponents,
     );

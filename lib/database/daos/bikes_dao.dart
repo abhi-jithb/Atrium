@@ -6,8 +6,7 @@ import '../tables/bikes.dart';
 part 'bikes_dao.g.dart';
 
 @DriftAccessor(tables: [Bikes])
-class BikesDao extends DatabaseAccessor<AppDatabase>
-    with _$BikesDaoMixin {
+class BikesDao extends DatabaseAccessor<AppDatabase> with _$BikesDaoMixin {
   BikesDao(super.db);
 
   Future<int> addBike(BikesCompanion bike) {
@@ -19,8 +18,7 @@ class BikesDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<Bike?> getBike(int id) {
-    return (select(bikes)..where((b) => b.id.equals(id)))
-        .getSingleOrNull();
+    return (select(bikes)..where((b) => b.id.equals(id))).getSingleOrNull();
   }
 
   Future<bool> updateBike(Bike bike) {

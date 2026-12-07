@@ -1,4 +1,3 @@
-
 import 'package:drift/drift.dart';
 
 import '../app_database.dart';
@@ -18,16 +17,14 @@ class BikeServiceRecordsDao extends DatabaseAccessor<AppDatabase>
   Stream<List<BikeServiceRecord>> watchRecordsForBike(int bikeId) {
     return (select(bikeServiceRecords)
           ..where((record) => record.bikeId.equals(bikeId))
-          ..orderBy([
-            (record) => OrderingTerm.desc(record.serviceDate),
-          ]))
+          ..orderBy([(record) => OrderingTerm.desc(record.serviceDate)]))
         .watch();
   }
 
   Future<BikeServiceRecord?> getRecord(int id) {
-    return (select(bikeServiceRecords)
-          ..where((record) => record.id.equals(id)))
-        .getSingleOrNull();
+    return (select(
+      bikeServiceRecords,
+    )..where((record) => record.id.equals(id))).getSingleOrNull();
   }
 
   Future<bool> updateRecord(BikeServiceRecord record) {
@@ -35,8 +32,8 @@ class BikeServiceRecordsDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<int> deleteRecord(int id) {
-    return (delete(bikeServiceRecords)
-          ..where((record) => record.id.equals(id)))
-        .go();
+    return (delete(
+      bikeServiceRecords,
+    )..where((record) => record.id.equals(id))).go();
   }
 }

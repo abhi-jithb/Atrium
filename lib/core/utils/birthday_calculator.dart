@@ -11,8 +11,7 @@ class BirthdayCalculator {
   }
 
   static DateTime nextBirthday(DateTime dob, DateTime today) {
-    final normalizedToday =
-        DateTime(today.year, today.month, today.day);
+    final normalizedToday = DateTime(today.year, today.month, today.day);
 
     final thisYear = _birthdayInYear(dob, today.year);
 
