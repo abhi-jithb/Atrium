@@ -3,9 +3,13 @@ import '../../../core/notifications/notification_service.dart';
 import '../../../core/utils/birthday_calculator.dart';
 
 class BirthdayNotificationScheduler {
-  final NotificationService _notificationService;
+  final NotificationGateway _notificationService;
+  final DateTime Function() _now;
 
-  BirthdayNotificationScheduler(this._notificationService);
+  BirthdayNotificationScheduler(
+    this._notificationService, {
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
 
   // Schedule reminders for the next 10 years.
   static const int _yearsToSchedule = 10;
@@ -22,15 +26,13 @@ class BirthdayNotificationScheduler {
     required bool birthdayReminder,
     required bool dayBeforeReminder,
   }) async {
-    // Remove previously scheduled reminders first.
     await cancelBirthday(birthdayId);
 
     if (!birthdayReminder && !dayBeforeReminder) return;
 
-    final today = DateTime.now();
+    final today = _now();
 
     for (int year = today.year; year <= today.year + _yearsToSchedule; year++) {
-      // Uses the existing calculator, including February 29 handling.
       final birthday = BirthdayCalculator.nextBirthday(
         dateOfBirth,
         DateTime(year, 1, 1),
@@ -47,7 +49,7 @@ class BirthdayNotificationScheduler {
           9,
         );
 
-        if (birthdayTime.isAfter(DateTime.now())) {
+        if (birthdayTime.isAfter(today)) {
           await _notificationService.schedule(
             id: _notificationId(birthdayId, year, false),
             title: 'Birthday today! 🎂',
@@ -72,7 +74,7 @@ class BirthdayNotificationScheduler {
           9,
         );
 
-        if (reminderTime.isAfter(DateTime.now())) {
+        if (reminderTime.isAfter(today)) {
           await _notificationService.schedule(
             id: _notificationId(birthdayId, year, true),
             title: 'Birthday tomorrow 🎁',
@@ -89,9 +91,8 @@ class BirthdayNotificationScheduler {
   }
 
   Future<void> cancelBirthday(int birthdayId) async {
-    final currentYear = DateTime.now().year;
+    final currentYear = _now().year;
 
-    // Cancel existing reminders across the scheduling window.
     for (
       int year = currentYear - 1;
       year <= currentYear + _yearsToSchedule;

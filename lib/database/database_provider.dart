@@ -13,6 +13,12 @@ import '../features/bikes/data/bikes_repository.dart';
 import 'daos/bike_service_records_dao.dart';
 import '../features/bikes/data/bike_service_records_repository.dart';
 
+import 'daos/lessons_dao.dart';
+import '../features/lessons/data/lessons_repository.dart';
+
+import 'daos/income_records_dao.dart';
+import 'daos/spending_entries_dao.dart';
+
 final databaseProvider = Provider<AppDatabase>((ref) {
   final database = AppDatabase();
 
@@ -63,3 +69,21 @@ final bikeServiceRecordsRepositoryProvider =
       final dao = ref.watch(bikeServiceRecordsDaoProvider);
       return BikeServiceRecordsRepository(dao);
     });
+
+final lessonsDaoProvider = Provider<LessonsDao>((ref) {
+  final database = ref.watch(databaseProvider);
+  return database.lessonsDao;
+});
+
+final lessonsRepositoryProvider = Provider<LessonsRepository>((ref) {
+  final dao = ref.watch(lessonsDaoProvider);
+  return LessonsRepository(dao);
+});
+
+final incomeRecordsDaoProvider = Provider<IncomeRecordsDao>((ref) {
+  return ref.watch(databaseProvider).incomeRecordsDao;
+});
+
+final spendingEntriesDaoProvider = Provider<SpendingEntriesDao>((ref) {
+  return ref.watch(databaseProvider).spendingEntriesDao;
+});

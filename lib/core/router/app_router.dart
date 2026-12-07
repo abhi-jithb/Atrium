@@ -20,6 +20,18 @@ import '../../features/bikes/screens/bike_service_record_detail_screen.dart';
 import '../../features/bikes/screens/bike_expenses_screen.dart';
 import '../../features/bikes/screens/add_bike_expense_screen.dart';
 
+import '../../features/dreams/screens/dreams_screen.dart';
+
+import '../../features/lessons/screens/lessons_screen.dart';
+import '../../features/lessons/screens/add_lesson_screen.dart';
+import '../../features/lessons/screens/lesson_detail_screen.dart';
+
+import '../../features/money/screens/money_screen.dart';
+import '../../features/money/screens/add_income_screen.dart';
+
+import '../../features/money/screens/income_detail_screen.dart';
+import '../../features/money/screens/add_spending_screen.dart';
+
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
@@ -36,17 +48,17 @@ final appRouter = GoRouter(
       builder: (context, state) => const AddAchievementScreen(),
     ),
     GoRoute(
-      path: '/achievements/:id',
-      builder: (context, state) {
-        final id = int.parse(state.pathParameters['id']!);
-        return AchievementDetailScreen(achievementId: id);
-      },
-    ),
-    GoRoute(
       path: '/achievements/edit/:id',
       builder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
         return AddAchievementScreen(achievementId: id);
+      },
+    ),
+    GoRoute(
+      path: '/achievements/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return AchievementDetailScreen(achievementId: id);
       },
     ),
 
@@ -60,17 +72,17 @@ final appRouter = GoRouter(
       builder: (context, state) => const AddBirthdayScreen(),
     ),
     GoRoute(
-      path: '/birthdays/:id',
-      builder: (context, state) {
-        final id = int.parse(state.pathParameters['id']!);
-        return BirthdayDetailScreen(birthdayId: id);
-      },
-    ),
-    GoRoute(
       path: '/birthdays/edit/:id',
       builder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
         return AddBirthdayScreen(birthdayId: id);
+      },
+    ),
+    GoRoute(
+      path: '/birthdays/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return BirthdayDetailScreen(birthdayId: id);
       },
     ),
 
@@ -81,17 +93,17 @@ final appRouter = GoRouter(
       builder: (context, state) => const AddBikeScreen(),
     ),
     GoRoute(
-      path: '/bikes/:id',
-      builder: (context, state) {
-        final id = int.parse(state.pathParameters['id']!);
-        return BikeDetailScreen(bikeId: id);
-      },
-    ),
-    GoRoute(
       path: '/bikes/edit/:id',
       builder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
         return AddBikeScreen(bikeId: id);
+      },
+    ),
+    GoRoute(
+      path: '/bikes/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return BikeDetailScreen(bikeId: id);
       },
     ),
 
@@ -156,6 +168,61 @@ final appRouter = GoRouter(
 
         return AddBikeExpenseScreen(bikeId: id, expense: expense);
       },
+    ),
+
+    // Dreams
+    GoRoute(path: '/dreams', builder: (context, state) => const DreamsScreen()),
+
+    // Lessons
+    GoRoute(
+      path: '/lessons',
+      builder: (context, state) => const LessonsScreen(),
+    ),
+    GoRoute(
+      path: '/lessons/add',
+      builder: (context, state) => const AddLessonScreen(),
+    ),
+    GoRoute(
+      path: '/lessons/edit/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return AddLessonScreen(lessonId: id);
+      },
+    ),
+    GoRoute(
+      path: '/lessons/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return LessonDetailScreen(lessonId: id);
+      },
+    ),
+
+    GoRoute(path: '/money', builder: (context, state) => const MoneyScreen()),
+    GoRoute(
+      path: '/money/add',
+      builder: (context, state) => const AddIncomeScreen(),
+    ),
+    GoRoute(
+      path: '/money/edit/:id',
+      builder: (context, state) =>
+          AddIncomeScreen(incomeId: int.parse(state.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/money/:id/spending/add',
+      builder: (context, state) =>
+          AddSpendingScreen(incomeId: int.parse(state.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/money/:id/spending/edit/:spendingId',
+      builder: (context, state) => AddSpendingScreen(
+        incomeId: int.parse(state.pathParameters['id']!),
+        spendingId: int.parse(state.pathParameters['spendingId']!),
+      ),
+    ),
+    GoRoute(
+      path: '/money/:id',
+      builder: (context, state) =>
+          IncomeDetailScreen(incomeId: int.parse(state.pathParameters['id']!)),
     ),
   ],
 );

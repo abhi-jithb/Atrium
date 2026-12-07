@@ -3,7 +3,19 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
-class NotificationService {
+abstract interface class NotificationGateway {
+  Future<void> schedule({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime scheduledAt,
+    String? payload,
+  });
+
+  Future<void> cancel(int id);
+}
+
+class NotificationService implements NotificationGateway {
   NotificationService._();
 
   static final NotificationService instance = NotificationService._();
@@ -15,6 +27,26 @@ class NotificationService {
 
   static const String _channelId = 'atrium_reminders';
   static const String _channelName = 'Atrium Reminders';
+
+  Future<bool> ensureNotificationPermissions() async {
+    var notificationsEnabled = await areNotificationsEnabled();
+
+    if (!notificationsEnabled) {
+      await requestNotificationPermission();
+      notificationsEnabled = await areNotificationsEnabled();
+    }
+
+    if (!notificationsEnabled) return false;
+
+    var exactAccess = await canScheduleExactAlarms();
+
+    if (!exactAccess) {
+      await requestExactAlarmPermission();
+      exactAccess = await canScheduleExactAlarms();
+    }
+
+    return notificationsEnabled;
+  }
 
   Future<String?> initialize({
     void Function(String? payload)? onNotificationTap,
@@ -130,6 +162,7 @@ class NotificationService {
     );
   }
 
+  @override
   Future<void> schedule({
     required int id,
     required String title,
@@ -170,6 +203,7 @@ class NotificationService {
     );
   }
 
+  @override
   Future<void> cancel(int id) async {
     await _plugin.cancel(id: id);
   }

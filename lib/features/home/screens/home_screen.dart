@@ -10,7 +10,6 @@ class HomeScreen extends StatelessWidget {
     {'title': 'Birthdays', 'icon': Icons.cake_outlined},
     {'title': 'Money', 'icon': Icons.account_balance_wallet_outlined},
     {'title': 'Dreams', 'icon': Icons.auto_awesome_outlined},
-    {'title': 'Goals', 'icon': Icons.track_changes},
     {'title': 'Lessons', 'icon': Icons.menu_book_outlined},
   ];
 
@@ -97,6 +96,12 @@ class HomeScreen extends StatelessWidget {
                       context.push('/birthdays');
                     } else if (folder['title'] == 'Bike') {
                       context.push('/bikes');
+                    } else if (folder['title'] == 'Dreams') {
+                      context.push('/dreams');
+                    } else if (folder['title'] == 'Lessons') {
+                      context.push('/lessons');
+                    } else if (folder['title'] == 'Money') {
+                      context.push('/money');
                     }
                   },
                   child: Container(

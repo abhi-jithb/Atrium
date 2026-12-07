@@ -323,6 +323,22 @@ class _AddBirthdayScreenState extends ConsumerState<AddBirthdayScreen> {
                               NotificationService.instance,
                             );
 
+                            if (_birthdayReminder || _dayBeforeReminder) {
+                              final permissionsGranted =
+                                  await NotificationService.instance
+                                      .ensureNotificationPermissions();
+
+                              if (!permissionsGranted && context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Birthday saved, but notification permission is disabled.',
+                                    ),
+                                  ),
+                                );
+                              }
+                            }
+
                             await scheduler.scheduleBirthday(
                               birthdayId: savedBirthdayId,
                               name: name,
