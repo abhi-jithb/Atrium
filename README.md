@@ -1,58 +1,124 @@
-&#x20;\<div align="center">
+<div align="center">
 
-&#x20; \<img src="assets/images/logo/logo.png" alt="Atrium Logo" width="160" />
+<img src="atrium/assets/images/logo/logo.png" alt="Atrium Logo" width="140" />
 
 # Atrium
 
 ### Your life. Your memories. Your journey.
 
-A personal life archive to capture your dreams, preserve your experiences, manage your finances, and keep track of the things that matter.
+*A personal life archive to capture your dreams, preserve your experiences, manage your finances, and keep track of the things that matter.*
 
-&#x20; \<p>     \<img src="[https://img.shields.io/badge/Flutter-App-02569B?logo=flutter&logoColor=white](https://img.shields.io/badge/Flutter-App-02569B?logo=flutter\&logoColor=white)" alt="Flutter" />     \<img src="[https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android\&logoColor=white)" alt="Android" />     \<img src="[https://img.shields.io/badge/Version-1.0.0-blue](https://img.shields.io/badge/Version-1.0.0-blue)" alt="Version 1.0.0" />     \<img src="[https://img.shields.io/badge/Status-Personal%20Project-orange](https://img.shields.io/badge/Status-Personal%20Project-orange)" alt="Personal Project" />   \</p>
+<br />
 
-**A space for everything that makes your life yours.**
+<img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+<img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" />
+<img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
 
-\</div>
+<img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="Version 1.0.0" />
+<img src="https://img.shields.io/badge/architecture-local--first-success?style=flat-square" alt="Local-first" />
+<img src="https://img.shields.io/badge/status-personal%20project-orange?style=flat-square" alt="Personal Project" />
 
----
+<br />
+<br />
 
-## About Atrium
+[**About**](#-about) &nbsp;•&nbsp;
+[**Features**](#-features) &nbsp;•&nbsp;
+[**Screenshots**](#-screenshots) &nbsp;•&nbsp;
+[**Tech Stack**](#-tech-stack) &nbsp;•&nbsp;
+[**Getting Started**](#-getting-started) &nbsp;•&nbsp;
+[**Roadmap**](#-roadmap)
 
-Life is made up of dreams, experiences, achievements, memories, responsibilities, and countless little things we don't want to forget.
+</div>
 
-Atrium is a personal life archive built to bring these things together in one place.
+<br />
 
-Instead of scattering important parts of life across different apps, notes, and notebooks, Atrium provides a dedicated space to document and organize your personal journey.
+## ✨ About
 
-It is designed around one simple idea:
+Life is made of dreams, experiences, achievements, memories, responsibilities, and countless little things we never want to forget.
 
-> Your life deserves a place to be remembered.
+**Atrium** brings all of that into one place. Instead of scattering your life across notes apps, notebooks, and spreadsheets, you get a single, private space to document and organize your personal journey.
 
-## Features
+> *Your life deserves a place to be remembered.*
 
-| Feature         | Description                                                                    |
-| --------------- | ------------------------------------------------------------------------------ |
-| 🌱 Dreams       | Document your dreams, aspirations, and things you want to achieve.             |
-| 📖 Lessons      | Preserve lessons, thoughts, and experiences learned throughout life.           |
-| 💰 Money        | Track income, spending, and remaining balances.                                |
-| 🏍️ Bike        | Keep bike information, service history, expenses, and notifications organized. |
-| 🎂 Birthdays    | Keep track of important birthdays.                                             |
-| 🏆 Achievements | Preserve milestones and personal accomplishments.                              |
+<br />
 
-## Tech Stack
+## 🧭 Features
 
-Atrium is built with Flutter and uses a local-first architecture.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🌱 Dreams</h3>
+      Document your dreams, aspirations, and everything you want to achieve.
+    </td>
+    <td width="33%" valign="top">
+      <h3>📖 Lessons</h3>
+      Preserve the lessons, thoughts, and experiences you pick up along the way.
+    </td>
+    <td width="33%" valign="top">
+      <h3>💰 Money</h3>
+      Track income, spending, and remaining balances at a glance.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🏍️ Bike</h3>
+      Keep bike details, service history, expenses, and reminders organized.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🎂 Birthdays</h3>
+      Never miss an important birthday again.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🏆 Achievements</h3>
+      Celebrate milestones and personal accomplishments.
+    </td>
+  </tr>
+</table>
 
-| Technology | Purpose                              |
-| ---------- | ------------------------------------ |
-| Flutter    | Cross-platform application framework |
-| Dart       | Programming language                 |
-| Riverpod   | State management                     |
-| GoRouter   | Navigation                           |
-| Drift      | Local database and persistence       |
-| SQLite     | Database engine                      |
+<br />
 
-## Project Structure
+<!-- ## 📸 Screenshots -->
+
+<!-- Add your screenshots to atrium/assets/screenshots/ and update the paths below -->
+
+<!-- <div align="center"> -->
+  <!-- <img src="atrium/assets/screenshots/home.png" width="22%" alt="Home" /> -->
+  <!-- <img src="atrium/assets/screenshots/dreams.png" width="22%" alt="Dreams" /> -->
+  <!-- <img src="atrium/assets/screenshots/money.png" width="22%" alt="Money" /> -->
+  <!-- <img src="atrium/assets/screenshots/bike.png" width="22%" alt="Bike" /> -->
+<!-- </div> -->
+
+<!-- <br /> -->
+
+## 🛠 Tech Stack
+
+Atrium is built with Flutter and follows a **local-first** approach: your data lives on your device.
+
+| | Technology | Purpose |
+|---|---|---|
+| 💙 | **Flutter** | Cross-platform UI framework |
+| 🎯 | **Dart** | Programming language |
+| 🧩 | **Riverpod** | State management |
+| 🧭 | **GoRouter** | Navigation |
+| 🗄️ | **Drift** | Type-safe local database layer |
+| 💾 | **SQLite** | Database engine |
+
+<br />
+
+## 🏗 Architecture
+
+```mermaid
+flowchart LR
+    UI["Features (UI)"] --> P["Riverpod Providers"]
+    P --> D["Drift DAOs"]
+    D --> S[("SQLite")]
+```
+
+<details>
+<summary><b>📁 Project structure</b></summary>
+
+<br />
 
 ```text
 lib/
@@ -77,97 +143,89 @@ lib/
     └── bike/
 ```
 
-## Getting Started
+</details>
+
+<br />
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Flutter SDK
-- Dart SDK
-- Android Studio or another supported Android development environment
+- [Flutter SDK](https://docs.flutter.dev/get-started/install)
+- Dart SDK (bundled with Flutter)
+- Android Studio or another Android development setup
 - Git
 
 ### Installation
 
-**1. Clone the repository**
-
 ```bash
+# 1. Clone the repository
 git clone https://github.com/abhi-jithb/Atrium.git
-```
 
-**2. Enter the project directory**
-
-```bash
+# 2. Enter the project directory
 cd Atrium/atrium
-```
 
-**3. Install dependencies**
-
-```bash
+# 3. Install dependencies
 flutter pub get
-```
 
-**4. Generate database-related code if required**
-
-```bash
+# 4. Generate database code (if required)
 dart run build_runner build
-```
 
-**5. Run the application**
-
-```bash
+# 5. Run the app
 flutter run
 ```
 
-## Building for Android
-
-To generate a release APK:
+### Building for Android
 
 ```bash
+# Release APK
 flutter build apk --release
-```
 
-To generate an Android App Bundle:
-
-```bash
+# Android App Bundle
 flutter build appbundle --release
 ```
 
-Release signing must be configured before generating distributable production builds.
+> [!NOTE]
+> Release signing must be configured before generating distributable production builds.
 
-## Project Philosophy
+<br />
 
-Atrium is more than a productivity application.
+## 💡 Project Philosophy
 
-It is about building a record of your life — where you started, what you learned, what you achieved, what you dream about, and how you grow over time.
+Atrium is more than a productivity app.
 
-A personal space that becomes more meaningful as the years pass.
+It is a record of your life: where you started, what you learned, what you achieved, what you dream about, and how you grow over time. A personal space that becomes more meaningful as the years pass.
 
-## Roadmap
+<br />
+
+## 🗺 Roadmap
 
 - [ ] Improve the overall user experience
 - [ ] Add more personal life archive categories
-- [ ] Explore data backup and restore
-- [ ] Explore secure data export
-- [ ] Continue improving reliability and performance
+- [ ] Data backup and restore
+- [ ] Secure data export
+- [ ] Continued reliability and performance improvements
 
-## Author
+<br />
 
-\<div align="center">
+## 👤 Author
+
+<div align="center">
 
 **Abhijith B**
-
+<br />
 Developer of Atrium
 
-[GitHub](https://github.com/abhi-jithb)
+[![GitHub](https://img.shields.io/badge/GitHub-abhi--jithb-181717?style=for-the-badge&logo=github)](https://github.com/abhi-jithb)
 
-\</div>
+</div>
 
 ---
 
-\<div align="center">
+<div align="center">
 
 **Built with purpose. Preserved for life.**
 
-*Atrium — Your personal life archive.*
+*Atrium: your personal life archive.*
 
-\</div>
+</div>
