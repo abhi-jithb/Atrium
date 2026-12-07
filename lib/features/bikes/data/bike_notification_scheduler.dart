@@ -49,7 +49,7 @@ class BikeNotificationScheduler {
         id: idBase + bikeId * 2 + reminder.slot,
         title: title,
         body:
-            '$brand $model $documentName expires in '
+            '${brand.trim()} ${model.trim()} ${documentName.trim()} expires in '
             '${reminder.daysBefore} days. Please renew it.',
         scheduledAt: scheduledAt,
         payload: NotificationPayload(
