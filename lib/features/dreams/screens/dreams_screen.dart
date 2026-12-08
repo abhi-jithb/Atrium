@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -18,30 +19,6 @@ class Dream {
   });
 }
 
-class TravelPlace {
-  final String name;
-  final String description;
-  final String image;
-  final int distanceKm;
-  final int fuel;
-  final int food;
-  final int entry;
-  final int misc;
-
-  const TravelPlace({
-    required this.name,
-    required this.description,
-    required this.image,
-    required this.distanceKm,
-    required this.fuel,
-    required this.food,
-    required this.entry,
-    required this.misc,
-  });
-
-  int get total => fuel + food + entry + misc;
-}
-
 const dreams = [
   Dream(
     title: 'Dream Bike',
@@ -49,7 +26,7 @@ const dreams = [
     description:
         'Own a Bajaj Dominar 400 with my own earnings, '
         'build a touring setup and explore new places.',
-    image: 'assets/images/dreams/dream_bike.jpg',
+    image: 'assets/images/dreams/dream_bike.png',
     details: [
       'Bajaj Dominar 400',
       'Touring accessories',
@@ -63,7 +40,7 @@ const dreams = [
     description:
         'Build a customised two-storey house with '
         'beautiful interiors, a garage and a dedicated workspace.',
-    image: 'assets/images/dreams/dream_home.jpg',
+    image: 'assets/images/dreams/dream_home.png',
     details: [
       'Two-storey architecture',
       'Spacious garage',
@@ -78,7 +55,7 @@ const dreams = [
     description:
         'A comfortable and powerful workspace for '
         'coding, learning, creating and building products.',
-    image: 'assets/images/dreams/dream_setup.jpg',
+    image: 'assets/images/dreams/dream_setup.png',
     details: [
       'MacBook',
       'External monitor',
@@ -93,7 +70,7 @@ const dreams = [
     description:
         'Become a capable software developer, '
         'build useful products and eventually start a technology company.',
-    image: 'assets/images/dreams/dream_career.jpg',
+    image: 'assets/images/dreams/dream_career.png',
     details: [
       'Become a skilled software developer',
       'Master backend development',
@@ -123,7 +100,7 @@ const dreams = [
     description:
         'Explore Kerala, travel across India, '
         'experience different cultures and go on road trips.',
-    image: 'assets/images/dreams/dream_adventures.jpg',
+    image: 'assets/images/dreams/dream_adventures.png',
     details: [
       'Solo motorcycle trips',
       'Explore Kerala',
@@ -131,79 +108,6 @@ const dreams = [
       'Camping and adventure',
       'International travel',
     ],
-  ),
-];
-
-const travelPlaces = [
-  TravelPlace(
-    name: 'Munroe Island',
-    description: 'Backwaters, village life and canoe rides.',
-    image: 'assets/images/dreams/place_munroe_island.jpg',
-    distanceKm: 25,
-    fuel: 150,
-    food: 200,
-    entry: 400,
-    misc: 100,
-  ),
-  TravelPlace(
-    name: 'Thangassery Lighthouse',
-    description: 'Historic lighthouse and coastal views.',
-    image: 'assets/images/dreams/place_thangassery.jpg',
-    distanceKm: 7,
-    fuel: 60,
-    food: 150,
-    entry: 30,
-    misc: 60,
-  ),
-  TravelPlace(
-    name: "Jatayu Earth's Center",
-    description: 'Giant sculpture, hilltop views and activities.',
-    image: 'assets/images/dreams/place_jatayu.jpg',
-    distanceKm: 45,
-    fuel: 300,
-    food: 300,
-    entry: 700,
-    misc: 200,
-  ),
-  TravelPlace(
-    name: 'Thenmala',
-    description: 'Forest trails, dam and eco-tourism.',
-    image: 'assets/images/dreams/place_thenmala.jpg',
-    distanceKm: 67,
-    fuel: 450,
-    food: 300,
-    entry: 200,
-    misc: 200,
-  ),
-  TravelPlace(
-    name: 'Palaruvi Waterfalls',
-    description: 'Waterfall and nature experience.',
-    image: 'assets/images/dreams/place_palaruvi.jpg',
-    distanceKm: 80,
-    fuel: 550,
-    food: 300,
-    entry: 150,
-    misc: 200,
-  ),
-  TravelPlace(
-    name: 'Varkala Cliff',
-    description: 'Cliff views, beach and sunset.',
-    image: 'assets/images/dreams/place_varkala.jpg',
-    distanceKm: 45,
-    fuel: 300,
-    food: 300,
-    entry: 0,
-    misc: 200,
-  ),
-  TravelPlace(
-    name: 'Kappil Beach',
-    description: 'Coastline and backwater scenery.',
-    image: 'assets/images/dreams/place_kappil.jpg',
-    distanceKm: 55,
-    fuel: 350,
-    food: 250,
-    entry: 0,
-    misc: 150,
   ),
 ];
 
@@ -259,15 +163,21 @@ class DreamsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
+
             _visionCard(),
+
             const SizedBox(height: 32),
+
             _sectionHeading('My dreams', '06 COLLECTIONS'),
+
             const SizedBox(height: 16),
+
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: dreams.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 14,
@@ -275,36 +185,31 @@ class DreamsScreen extends StatelessWidget {
               ),
               itemBuilder: (context, index) {
                 final dream = dreams[index];
+
                 return _DreamCard(
                   dream: dream,
                   onTap: () => _showDream(context, dream),
                 );
               },
             ),
+
             const SizedBox(height: 34),
-            _sectionHeading('Places to explore', 'FROM KOLLAM'),
-            const SizedBox(height: 8),
-            const Text(
-              'Trips I want to take, starting from home.',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
-            ),
-            const SizedBox(height: 16),
-            ...travelPlaces.map(
-              (place) => Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: _TravelCard(place: place),
-              ),
-            ),
-            const SizedBox(height: 28),
+
             _sectionHeading('Daily direction', ''),
+
             const SizedBox(height: 14),
+
             const _Commitment('Improve my technical skills'),
-            const _Commitment('Work towards financial independence'),
+            const _Commitment(
+              'Work towards financial independence',
+            ),
             const _Commitment('Take care of my health'),
             const _Commitment('Be present for my family'),
             const _Commitment('Keep learning and building'),
             const _Commitment('Never stop exploring'),
+
             const SizedBox(height: 24),
+
             const Center(
               child: Text(
                 'EVERY SMALL STEP COUNTS.',
@@ -355,7 +260,10 @@ class DreamsScreen extends StatelessWidget {
           SizedBox(height: 8),
           Text(
             'For myself and the people I care about.',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+            style: TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 13,
+            ),
           ),
         ],
       ),
@@ -393,7 +301,9 @@ class DreamsScreen extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
       ),
       builder: (context) => SafeArea(
         child: DraggableScrollableSheet(
@@ -405,7 +315,10 @@ class DreamsScreen extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: _LocalImage(path: dream.image, height: 210),
+                child: _LocalImage(
+                  path: dream.image,
+                  height: 210,
+                ),
               ),
               const SizedBox(height: 22),
               Text(
@@ -419,7 +332,9 @@ class DreamsScreen extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 dream.subtitle,
-                style: const TextStyle(color: AppColors.accent),
+                style: const TextStyle(
+                  color: AppColors.accent,
+                ),
               ),
               const SizedBox(height: 18),
               Text(
@@ -453,7 +368,9 @@ class DreamsScreen extends StatelessWidget {
                       Expanded(
                         child: Text(
                           detail,
-                          style: const TextStyle(color: AppColors.textPrimary),
+                          style: const TextStyle(
+                            color: AppColors.textPrimary,
+                          ),
                         ),
                       ),
                     ],
@@ -472,7 +389,10 @@ class _DreamCard extends StatelessWidget {
   final Dream dream;
   final VoidCallback onTap;
 
-  const _DreamCard({required this.dream, required this.onTap});
+  const _DreamCard({
+    required this.dream,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -489,7 +409,9 @@ class _DreamCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: _LocalImage(path: dream.image)),
+            Expanded(
+              child: _LocalImage(path: dream.image),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
               child: Column(
@@ -520,123 +442,6 @@ class _DreamCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _TravelCard extends StatelessWidget {
-  final TravelPlace place;
-
-  const _TravelCard({required this.place});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: 155,
-            width: double.infinity,
-            child: _LocalImage(path: place.image),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(15),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  place.name,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  place.description,
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 12,
-                  ),
-                ),
-                const SizedBox(height: 13),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      '${place.distanceKm} km one way',
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                      ),
-                    ),
-                    Text(
-                      '₹${place.total} approx.',
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                const Divider(color: AppColors.border, height: 24),
-                _ExpenseLine(label: 'Fuel', amount: place.fuel),
-                _ExpenseLine(label: 'Food & water', amount: place.food),
-                _ExpenseLine(label: 'Entry / activities', amount: place.entry),
-                _ExpenseLine(label: 'Miscellaneous', amount: place.misc),
-                const SizedBox(height: 8),
-                const Text(
-                  'Planning estimate for one person. Verify tickets and actual costs before travelling.',
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 10,
-                    height: 1.4,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ExpenseLine extends StatelessWidget {
-  final String label;
-  final int amount;
-
-  const _ExpenseLine({required this.label, required this.amount});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-            ),
-          ),
-          Text(
-            '₹$amount',
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 12),
-          ),
-        ],
       ),
     );
   }
@@ -678,7 +483,10 @@ class _LocalImage extends StatelessWidget {
   final String path;
   final double? height;
 
-  const _LocalImage({required this.path, this.height});
+  const _LocalImage({
+    required this.path,
+    this.height,
+  });
 
   @override
   Widget build(BuildContext context) {
