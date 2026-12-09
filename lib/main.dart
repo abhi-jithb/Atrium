@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/auth/app_lock.dart';
+
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/notifications/notification_service.dart';
@@ -16,7 +18,9 @@ Future<void> main() async {
   );
 
   runApp(
-    const ProviderScope(child: NotificationSync(child: PersonalLockerApp())),
+    const ProviderScope(
+      child: NotificationSync(child: AppLock(child: PersonalLockerApp())),
+    ),
   );
 
   // Handle a notification that launched Atrium from a terminated state.
