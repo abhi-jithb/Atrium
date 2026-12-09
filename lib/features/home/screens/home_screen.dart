@@ -18,6 +18,8 @@ class HomeScreen extends ConsumerWidget {
   static const _strawRed = Color(0xFFC62828);
   static const _gold = Color(0xFFFFC43D);
 
+  static const double _upcomingHeight = 220;
+
   static const List<Map<String, String>> folders = [
     {
       'title': 'Achievements',
@@ -288,71 +290,68 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildUpcoming({
+Widget _buildUpcoming({
     required List<_UpcomingEvent> events,
     required bool isLoading,
     required bool hasError,
     required DateTime today,
   }) {
+    final Widget content;
+ 
+    if (isLoading) {
+      content = const Center(
+        child: CircularProgressIndicator(color: _gold),
+      );
+    } else if (hasError) {
+      content = const Center(
+        child: Text(
+          'Unable to load upcoming events.',
+          style: TextStyle(color: _parchment),
+          textAlign: TextAlign.center,
+        ),
+      );
+    } else if (events.isEmpty) {
+      content = const Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.anchor, size: 34, color: _gold),
+            SizedBox(height: 10),
+            Text(
+              'Nothing coming up',
+              style: TextStyle(color: _parchment),
+            ),
+          ],
+        ),
+      );
+    } else {
+      // Scrolls inside the fixed-height box instead of growing the card.
+      content = ListView.separated(
+        primary: false, // avoids clashing with the page's own scroll view
+        padding: EdgeInsets.zero,
+        physics: const ClampingScrollPhysics(),
+        itemCount: events.length,
+        itemBuilder: (context, i) => _eventTile(events[i], today),
+        separatorBuilder: (context, i) => Divider(
+          color: _parchment.withValues(alpha: 0.2),
+          height: 20,
+        ),
+      );
+    }
+ 
     return Container(
       width: double.infinity,
+      height: _upcomingHeight,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: _ocean,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: _gold,
-          width: 1.5,
-        ),
+        border: Border.all(color: _gold, width: 1.5),
       ),
-      child: isLoading
-          ? const Center(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: CircularProgressIndicator(
-                  color: _gold,
-                ),
-              ),
-            )
-          : hasError
-              ? const Text(
-                  'Unable to load upcoming events.',
-                  style: TextStyle(color: _parchment),
-                  textAlign: TextAlign.center,
-                )
-              : events.isEmpty
-                  ? const Column(
-                      children: [
-                        Icon(
-                          Icons.anchor,
-                          size: 34,
-                          color: _gold,
-                        ),
-                        SizedBox(height: 10),
-                        Text(
-                          'Nothing coming up',
-                          style: TextStyle(
-                            color: _parchment,
-                          ),
-                        ),
-                      ],
-                    )
-                  : Column(
-                      children: [
-                        for (int i = 0; i < events.length; i++) ...[
-                          _eventTile(events[i], today),
-                          if (i != events.length - 1)
-                            Divider(
-                              color: _parchment.withValues(
-                                alpha: 0.2,
-                              ),
-                              height: 20,
-                            ),
-                        ],
-                      ],
-                    ),
+      child: content,
     );
   }
+ 
 
   Widget _eventTile(
     _UpcomingEvent event,

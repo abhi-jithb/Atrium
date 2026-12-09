@@ -6,6 +6,7 @@ import 'core/theme/app_theme.dart';
 import 'core/notifications/notification_service.dart';
 import 'core/notifications/notification_navigation.dart';
 import 'core/notifications/notification_sync.dart';
+import 'core/widgets/atrium_loading_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,8 +27,26 @@ Future<void> main() async {
   }
 }
 
-class PersonalLockerApp extends StatelessWidget {
+class PersonalLockerApp extends StatefulWidget {
   const PersonalLockerApp({super.key});
+
+  @override
+  State<PersonalLockerApp> createState() => _PersonalLockerAppState();
+}
+
+class _PersonalLockerAppState extends State<PersonalLockerApp> {
+  // How long the loading screen stays up at launch.
+  static const _loadingDuration = Duration(milliseconds: 2500);
+
+  bool _showLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(_loadingDuration, () {
+      if (mounted) setState(() => _showLoading = false);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +59,25 @@ class PersonalLockerApp extends StatelessWidget {
       // Provide Material, Widgets and Cupertino localizations.
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: const [Locale('en')],
+
+      // The app builds underneath, so routing and notification taps still
+      // work; the loading screen simply fades out on top.
+      builder: (context, child) {
+        return Stack(
+          children: [
+            if (child != null) child,
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 500),
+              child: _showLoading
+                  ? const SizedBox.expand(
+                      key: ValueKey('loading'),
+                      child: AtriumLoadingScreen(),
+                    )
+                  : const SizedBox.shrink(key: ValueKey('done')),
+            ),
+          ],
+        );
+      },
     );
   }
 }
