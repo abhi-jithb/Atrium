@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../providers/achievements_providers.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../../../core/utils/text_preview_formatter.dart';
+import '../../../core/widgets/sprite_animation.dart';
 
 // Grand Line colour palette.
 const _deepSea = Color(0xFF071A2E);
@@ -103,79 +104,97 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
                 ),
               );
             }
+return ListView.builder(
+  padding: const EdgeInsets.all(16),
+  itemCount: items.length + 1,
+  itemBuilder: (context, index) {
+    // Zoro animation at the top of the list.
+    if (index == 0) {
+      return const Padding(
+        padding: EdgeInsets.only(bottom: 12),
+        child: Center(
+          child: SpriteAnimation(
+            imagePath: 'assets/figures/achieve.png',
+            width: 120,
+            height: 100,
+            columns: 6,
+            rows: 9,
+            startFrame: 0,
+            frameCount: 6,
+            fps: 8,
+          ),
+        ),
+      );
+    }
 
-            return ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final achievement = items[index];
+    final achievement = items[index - 1];
 
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Material(
-                    color: _parchment,
-                    elevation: 4,
-                    clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      side: const BorderSide(color: _ink, width: 2),
-                    ),
-                    child: ListTile(
-                      splashColor: _strawRed.withValues(alpha: 0.2),
-                      onTap: () {
-                        context.push('/achievements/${achievement.id}');
-                      },
-                      leading: const Icon(
-                        Icons.emoji_events_outlined,
-                        color: _ink,
-                      ),
-                      title: Text(
-                        achievement.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: _ink,
-                          fontFamily: 'serif',
-                          fontSize: 17,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      subtitle: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (achievement.description != null &&
-                              achievement.description!.trim().isNotEmpty) ...[
-                            const SizedBox(height: 6),
-                            Text(
-                              TextPreviewFormatter.normalize(
-                                achievement.description!,
-                              ),
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: _ink.withValues(alpha: 0.85),
-                                fontSize: 14,
-                                height: 1.4,
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 8),
-                          Text(
-                            AppDateFormatter.formatDate(achievement.date),
-                            style: const TextStyle(
-                              color: _strawRed,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              fontStyle: FontStyle.italic,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: _parchment,
+        elevation: 4,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: const BorderSide(color: _ink, width: 2),
+        ),
+        child: ListTile(
+          splashColor: _strawRed.withValues(alpha: 0.2),
+          onTap: () {
+            context.push('/achievements/${achievement.id}');
+          },
+          leading: const Icon(
+            Icons.emoji_events_outlined,
+            color: _ink,
+          ),
+          title: Text(
+            achievement.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: _ink,
+              fontFamily: 'serif',
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (achievement.description != null &&
+                  achievement.description!.trim().isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(
+                  TextPreviewFormatter.normalize(
+                    achievement.description!,
                   ),
-                );
-              },
-            );
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: _ink.withValues(alpha: 0.85),
+                    fontSize: 14,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 8),
+              Text(
+                AppDateFormatter.formatDate(achievement.date),
+                style: const TextStyle(
+                  color: _strawRed,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  },
+);
           },
           loading: () =>
               const Center(child: CircularProgressIndicator(color: _gold)),
